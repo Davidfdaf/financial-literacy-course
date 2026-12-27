@@ -1,0 +1,206 @@
+# Annual update checklist
+
+Tax figures, limits and data change every year. This file lists everything in the course materials that needs updating, where to get the new numbers, and when they're usually published.
+
+**How it's set up:** the notebooks don't contain typed-in tax figures. Every figure, source link and year comes from three data files:
+
+| File | Holds |
+|---|---|
+| `Datasets/tax_params_<year>.json` | All tax figures, plus source links (`references`) and each item's verification `status` |
+| `Datasets/course_facts.json` | Non-tax figures quoted in the notebooks (BLS hourly share, contractor share) |
+| `Datasets/cache/*.csv` | Saved copies of FRED data series |
+
+The code always uses the **newest** `tax_params_<year>.json` it finds, and the **newest complete year** of data. So the yearly update is mostly editing data files.
+
+**When:** do it in **January**, before second semester. By then the IRS, SSA and Maine have announced the new year's figures, and the previous year's data is complete.
+
+---
+
+## 0. Still to check for 2026 (do this first)
+
+These are flagged `verify` in `Datasets/tax_params_2026.json`. They came from secondary sources and haven't been confirmed against the primary source yet.
+
+- [ ] **Maine brackets, standard deduction, personal exemption.** Currently 5.8% / 6.75% / 7.15%, cut-offs at $27,400 and $64,850, a $15,700 standard deduction and a $5,300 exemption. Check against the [MRS 2026 rate schedule](https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf) in a browser; Maine's site blocks automated downloads. **Once confirmed, replace Maine's `status` with something like "verified against the MRS PDF on <date>"**. The notebooks show a "Teacher: confirm" line whenever the status contains the word "verify", so leave that word out ("verified" is fine).
+- [ ] **Maine: does a dependent get the personal exemption?** Currently assumed no.
+- [ ] **Federal dependent standard deduction minimum.** Currently $1,350, the 2025 value. Check that the earned-income add-on is still $450. Both are in [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), section 4.
+- [ ] **Tips and overtime deduction amounts.** Currently $25,000 and $12,500 (`temporary_deductions`).
+
+---
+
+## 1. When things are published
+
+| Usually published | What | Source |
+|---|---|---|
+| Mid-October | Social Security wage base and COLA | [SSA](https://www.ssa.gov/oact/cola/cbb.html) |
+| October–November | Federal brackets, standard deduction, dependent deduction, other indexed amounts | IRS Revenue Procedure (IRS newsroom: "inflation adjustments for tax year ____") |
+| November | 401k / IRA contribution limits (later units) | IRS newsroom |
+| Late in the year; **can be revised mid-year** (the 2026 schedule was revised in May 2026) | Maine brackets, standard deduction, exemption, phase-outs | [Maine Revenue Services](https://www.maine.gov/revenue/) individual income tax rate schedule |
+| Mid-January | December CPI, so the previous year is complete | BLS, via FRED |
+| Early January | December employment, so the previous year's averages are complete | BLS CPS, via FRED |
+| Spring | Share of workers paid hourly | BLS *Characteristics of Minimum Wage Workers* |
+| Irregular (2017, 2023, ...) | Share who are independent contractors | BLS *Contingent and Alternative Employment Arrangements* |
+| Early May | Share of adults who'd cover a \$400 expense with cash | Federal Reserve *Economic Well-Being of U.S. Households* (SHED) |
+| September | Household spending by category (previous year) | BLS Consumer Expenditure Survey, via FRED |
+| Every two years (2025, 2027, ...), report the following fall | Share of households with no bank account | FDIC *National Survey of Unbanked and Underbanked Households* |
+
+---
+
+## 2. The yearly process
+
+1. **Copy the tax file.** Duplicate `Datasets/tax_params_2026.json` as `tax_params_2027.json` (next year's number), and **keep the old file**: the hand-worked tests use the 2026 one.
+2. **Update every figure in the new file** (section 3), including `year`, the estimated-tax `due_dates`, and the `references` links. Set each `status` to "verified ..." only after checking the primary source.
+3. **Update `Datasets/course_facts.json`** if BLS has published a new edition (section 4).
+4. **Run the tests:** `python tests/test_edu_tax.py`. The rule tests run against the new file automatically. A test fails if the file's `year` or due dates don't match its file name, or if the brackets are out of order.
+5. **Refresh cached data** (section 5).
+6. **Run every notebook top to bottom in Colab** and look at every chart.
+7. **Check scheduled law changes** (section 6). If a law ends or changes, the notebook *text* may need a real edit.
+8. Commit and merge to `main`. Colab loads the notebooks and data from `main`.
+
+Nothing in the notebooks or code needs the year changed by hand.
+
+---
+
+## 3. `tax_params_<year>.json`: every figure
+
+"Indexed" means it changes every year with inflation. "Fixed by law" changes only if Congress or the legislature acts, but confirm it anyway.
+
+### Federal income tax (`federal`)
+| Field | 2026 value | Changes | Source |
+|---|---|---|---|
+| `brackets_single` thresholds | 12,400 / 50,400 / 105,700 / 201,775 / 256,225 / 640,600 | Indexed | IRS Rev. Proc. |
+| Bracket rates | 10/12/22/24/32/35/37% | Fixed by law (permanent since 2025) | IRS Rev. Proc. |
+| `standard_deduction_single` | 16,100 | Indexed | IRS Rev. Proc. |
+| `dependent_standard_deduction_min` | 1,350 (verify) | Indexed | IRS Rev. Proc. |
+| `dependent_standard_deduction_earned_addon` | 450 (verify) | Indexed | IRS Rev. Proc. |
+
+### Social Security and Medicare (`fica`)
+| Field | 2026 value | Changes | Source |
+|---|---|---|---|
+| `social_security_wage_base` | 184,500 | Indexed (wages) | SSA, mid-October |
+| Employee rates 6.2% / 1.45% | fixed | Fixed by law | |
+| `additional_medicare_threshold_single` | 200,000 | Fixed by law (**not** indexed) | |
+
+### Self-employment (`self_employment`)
+| Field | 2026 value | Changes | Source |
+|---|---|---|---|
+| 15.3%, 92.35%, $400 minimum | fixed | Fixed by law | IRS Schedule SE |
+| `qbi_rate` | 20% | Fixed by law (permanent since 2025) | IRS |
+| `form_1099_nec_threshold` | 2,000 | **Indexed starting 2027** | IRS |
+| `form_1099_k_threshold` / `form_1099_k_transactions` | 20,000 / 200 | Fixed by law | IRS |
+
+### Estimated taxes (`estimated_tax`)
+| Field | Changes |
+|---|---|
+| `due_dates` | **Every year.** Usually Apr 15, Jun 15 and Sep 15, then Jan 15 of the next year. A date on a weekend or holiday moves to the next business day; check [Form 1040-ES](https://www.irs.gov/forms-pubs/about-form-1040-es). The tests check the years. |
+| $1,000 / 100% / 110% / $150,000 / 90% safe-harbor rules | Fixed by law |
+
+### Temporary deductions (`temporary_deductions`)
+| Field | 2026 value | Changes |
+|---|---|---|
+| `tips_max` / `overtime_max_single` | 25,000 / 12,500 | Check yearly |
+| `last_year` | 2028 | The Unit 1A teacher note disappears automatically after this year |
+
+### Maine (`states.ME`)
+| Field | 2026 value | Changes |
+|---|---|---|
+| `brackets_single` | 27,400 / 64,850 cut-offs; 5.8 / 6.75 / 7.15% | Thresholds indexed |
+| 2% surcharge row (9.15% over $1M) | 1,000,000 | Check that it's still in law |
+| `standard_deduction_single` | 15,700 | Indexed |
+| `personal_exemption` | 5,300 | Indexed |
+| `phase_out_start_single` (noted, not modeled) | 102,250 | Indexed |
+| `schedule_url` | MRS PDF link | **New URL every year** |
+| `status` | "verify ..." | Change to "verified ..." once checked |
+
+### New Hampshire (`states.NH`)
+- No income tax on wages. Confirm nothing has changed.
+
+### Links (`references`)
+| Field | Changes |
+|---|---|
+| `irs_rev_proc`, `irs_inflation_release` | New Revenue Procedure number and newsroom link every year |
+| `ssa_wage_base`, `irs_se_tax`, `irs_gig_workers`, `irs_1040es` | Usually stay the same; click to confirm they still work |
+
+---
+
+## 4. `course_facts.json`
+
+| Field | Current | Update when |
+|---|---|---|
+| `hourly_share` | 55.6% (2024 report) | BLS publishes a new *Characteristics of Minimum Wage Workers* (spring). Update `value`, `year`, `source`, `url` |
+| `independent_contractor_share` | 7.4% (July 2023) | BLS runs the contingent worker survey again (irregular) |
+| `cover_400_with_cash_share` | 63% (2025 survey, May 2026 report) | The Fed publishes the next SHED report (May). Update `value`, `year`, `source`, `url` |
+| `maine_security_deposit_max_months` | 2 months (14 M.R.S. §6032) | Only if the law changes; check the statute link |
+| `rent_burden_threshold` | 30% (HUD) | Rarely changes |
+| `unbanked_share` | 4.1% (2025 survey) | The FDIC publishes the next survey (every two years) |
+| `fdic_no_insured_loss` | FDIC's quoted record | Confirm the quote is still on the FDIC page |
+| `deposit_insurance_limit` | \$250,000 | Only if Congress changes it |
+| `sipc_limit` | \$500,000 incl. \$250,000 cash | Only if SIPC's limits change |
+
+---
+
+## 5. Cached data (`Datasets/cache/`)
+
+The notebooks read saved copies so class works offline, and automatically use the newest complete year. Refresh once a year, in mid-January or later:
+
+```python
+import edu_data
+for s in ["CPIAUCNS", "CUUR0000SEEB", "CPIMEDSL", "CPIUFDSL", "CUSR0000SETA01",
+          "CUSR0000SEHA", "CUUR0000SEEE01", "AHETPI",              # Unit 0
+          "CE16OV", "LNS12027714", "LNU02048984",                   # Unit 1B
+          "TERMCBCCINTNS",                                          # Unit 2
+          "SAVNRNJ", "SNDR", "NDR12MCD", "TB3MS"]:                  # Unit 3
+    edu_data.fred(s, refresh=True)
+
+# Unit 2: household spending (all groups and categories) and Zillow rents
+for group in edu_data.CE_GROUPS:
+    for code in [*edu_data.CE_CATEGORIES, edu_data.CE_PAYROLL, "TOTALEXP"]:
+        edu_data.fred(f"CXU{code}LB{group}M", refresh=True)
+edu_data.zillow_rent(refresh=True)
+
+# Unit 3: every FDIC bank failure since 1934
+edu_data.fdic_bank_failures(refresh=True)
+```
+
+The household spending survey comes out each September, so a January refresh picks up the year before last (for example, 2025 data in January 2027). Unit 2 automatically uses the newest year.
+
+Then check:
+- **A year with missing months.** `annual_average()` fills only a **single** missing month and drops years with bigger gaps, so the notebooks fall back to the last complete year. The notebooks automatically mention any filled month (currently October 2025, which BLS skipped because of the government shutdown).
+- **FRED series IDs still exist.** BLS occasionally renames or discontinues series. If a download fails, `edu_data.fred` keeps using the old saved copy, so check that the newest date in each file actually moved forward.
+
+---
+
+## 6. Scheduled law changes to watch
+
+These are written into law with an end date, or are known to change. When one happens, the notebook **text** about it may need a real edit:
+
+| Item | What happens | Affects |
+|---|---|---|
+| "No tax on tips" / "no tax on overtime" deductions | Scheduled to **end after 2028** (automatic: the note disappears after `last_year`) | Unit 1A teacher note |
+| Car loan interest deduction (new US-assembled cars) | Scheduled to end after 2028 | Unit 7 (outline) |
+| SALT deduction cap | $40,000 in 2025, rising 1%/yr, **back to $10,000 in 2030** | Unit 11 honors (outline) |
+| 1099-NEC threshold | Indexed for inflation from 2027 | Unit 1B (reads the tax file) |
+| Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 (outline) |
+| ACA enhanced premium subsidies | Status for 2026 was unclear; check before teaching marketplace costs | Unit 8 (outline) |
+| Social Security trust fund | Trustees Report (usually spring) updates the projected depletion year (currently ~2033–34) | Unit 12 (outline) |
+| New Hampshire | Would need a model change only if NH adds an income tax | Units 1A, 1B |
+
+---
+
+## 7. What still has fixed numbers (on purpose)
+
+- **Example scenarios:** the $20/hour job, Maya's $3,000, Jordan's $65,000, the $17/hour summer job. These are made-up examples. Raise them if wages rise a lot.
+- **Tax rules that are fixed by law and explained in words:** "brackets are buckets", the 25–30% rule of thumb, the booth renter vs employee sidebar, the LLC note. Edit only if the law changes.
+- **Tests pinned to 2026** (`test_federal_brackets_by_hand`, `test_full_time_20_an_hour_in_maine`, `test_social_security_stops_at_wage_base`, and others): amounts worked by hand from `tax_params_2026.json`. They load that file directly, so **keep it** and they never need updating.
+
+---
+
+## 8. Figures in the outline for units not built yet
+
+`Topics/to_add.py` mentions 2026 figures for future notebooks, marked `[verify]`. When you build each unit, **add the figures to `tax_params_<year>.json` (or `course_facts.json`) and have the notebook read them**, then add a row to this file:
+
+- 401k limit ($24,500 for 2026; $25,500 for 2027), IRA limit ($7,500), HSA ($4,400 self-only)
+- Trump Accounts ($5,000/yr contribution, $1,000 seed for births 2025–28)
+- 529-to-Roth rollover ($35,000 lifetime)
+- Child tax credit ($2,200)
+- I bond limit ($10,000/yr electronic)
+- FDIC ($250,000) and SIPC ($500,000 including $250,000 cash) coverage. These rarely change.

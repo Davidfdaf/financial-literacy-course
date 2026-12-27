@@ -1,0 +1,65 @@
+{
+  "notes": "Non-tax figures quoted in the notebooks. Update when the source publishes a new edition (see ANNUAL_UPDATES.md).",
+  "hourly_share": {
+    "value": 0.556,
+    "year": 2024,
+    "description": "share of wage and salary workers paid by the hour",
+    "source": "BLS, Characteristics of Minimum Wage Workers, 2024",
+    "url": "https://www.bls.gov/opub/reports/minimum-wage/2024"
+  },
+  "independent_contractor_share": {
+    "value": 0.074,
+    "period": "July 2023",
+    "description": "share of workers who are independent contractors on their main job",
+    "source": "BLS, Contingent and Alternative Employment Arrangements, July 2023",
+    "url": "https://www.bls.gov/news.release/conemp.nr0.htm"
+  },
+  "cover_400_with_cash_share": {
+    "value": 0.63,
+    "year": 2025,
+    "source": "Federal Reserve, Economic Well-Being of U.S. Households in 2025 (May 2026)",
+    "url": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm",
+    "note": "Share of adults who would cover a $400 emergency expense with cash, savings, or a credit card paid off at the next statement. Updated each May.",
+    "status": "verified against the Fed executive summary, December 2026"
+  },
+  "maine_security_deposit_max_months": {
+    "value": 2,
+    "source": "Maine Revised Statutes, Title 14, \u00a76032",
+    "url": "https://legislature.maine.gov/statutes/14/title14sec6032.html",
+    "status": "verified against the statute text, December 2026"
+  },
+  "rent_burden_threshold": {
+    "value": 0.3,
+    "source": "U.S. Department of Housing and Urban Development (HUD) definition of a cost-burdened household",
+    "note": "Households paying more than 30% of income for housing are 'cost-burdened'."
+  },
+  "fdic_no_insured_loss": {
+    "quote": "Since the start of FDIC insurance on January 1, 1934, no depositor has lost a penny of insured funds as a result of a failure.",
+    "source": "FDIC, What We Do",
+    "url": "https://www.fdic.gov/about/what-we-do",
+    "status": "verified against the FDIC page, December 2026"
+  },
+  "deposit_insurance_limit": {
+    "value": 250000,
+    "source": "FDIC: Understanding Deposit Insurance (NCUA insures credit unions to the same limit)",
+    "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+    "note": "Per depositor, per insured bank, per ownership category. Set by law (2010); rarely changes."
+  },
+  "unbanked_share": {
+    "value": 0.041,
+    "households_millions": 5.6,
+    "year": 2025,
+    "source": "FDIC National Survey of Unbanked and Underbanked Households, 2025",
+    "url": "https://www.fdic.gov/household-survey",
+    "note": "Top reason given: not having enough money to keep an account. Survey runs every two years.",
+    "status": "verified against the FDIC survey page, December 2026"
+  },
+  "sipc_limit": {
+    "value": 500000,
+    "cash_limit": 250000,
+    "source": "SIPC: What SIPC Protects",
+    "url": "https://www.sipc.org/for-investors/what-sipc-protects",
+    "note": "Protects customers if a brokerage firm fails; does not protect against investments losing value.",
+    "status": "verified against the SIPC page, December 2026"
+  }
+}

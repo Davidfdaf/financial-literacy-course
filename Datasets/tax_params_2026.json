@@ -1,0 +1,167 @@
+{
+  "year": 2026,
+  "notes": "Single filer only. Every figure has a source. 'verified' = checked against the primary source; 'verify' = from secondary sources, confirm before teaching.",
+  "federal": {
+    "brackets_single": [
+      [
+        0,
+        0.1
+      ],
+      [
+        12400,
+        0.12
+      ],
+      [
+        50400,
+        0.22
+      ],
+      [
+        105700,
+        0.24
+      ],
+      [
+        201775,
+        0.32
+      ],
+      [
+        256225,
+        0.35
+      ],
+      [
+        640600,
+        0.37
+      ]
+    ],
+    "standard_deduction_single": 16100,
+    "dependent_standard_deduction_min": 1350,
+    "dependent_standard_deduction_earned_addon": 450,
+    "status": {
+      "brackets_single": "verified (thresholds consistent across IRS release, Tax Foundation, NerdWallet; 35% bracket starts above $256,225)",
+      "standard_deduction_single": "verified",
+      "dependent_standard_deduction_min": "verify (2025 value; confirm 2026 in Rev. Proc. 2025-32 sec. 4)",
+      "dependent_standard_deduction_earned_addon": "verify"
+    },
+    "sources": [
+      "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "https://taxfoundation.org/data/all/federal/2026-tax-brackets/"
+    ]
+  },
+  "fica": {
+    "social_security_rate_employee": 0.062,
+    "social_security_wage_base": 184500,
+    "medicare_rate_employee": 0.0145,
+    "additional_medicare_rate": 0.009,
+    "additional_medicare_threshold_single": 200000,
+    "status": "verified (SSA: 2026 contribution and benefit base $184,500; rates set by law)",
+    "sources": [
+      "https://www.ssa.gov/oact/cola/cbb.html"
+    ]
+  },
+  "self_employment": {
+    "net_earnings_factor": 0.9235,
+    "social_security_rate": 0.124,
+    "medicare_rate": 0.029,
+    "minimum_net_earnings": 400,
+    "deductible_share_of_se_tax": 0.5,
+    "qbi_rate": 0.2,
+    "form_1099_nec_threshold": 2000,
+    "form_1099_k_threshold": 20000,
+    "form_1099_k_transactions": 200,
+    "status": {
+      "rates": "verified (set by law)",
+      "qbi_rate": "verified (IRS: QBI deduction made permanent by OBBBA, rate stays 20%)",
+      "form_1099_nec_threshold": "verified (OBBBA: $600 -> $2,000 for payments in 2026, indexed from 2027)"
+    },
+    "not_modeled": [
+      "QBI income limits and specified service business phase-outs (start far above student incomes)",
+      "OBBBA minimum QBI deduction",
+      "Self-employed health insurance and retirement deductions"
+    ],
+    "sources": [
+      "https://www.irs.gov/node/158061",
+      "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    ]
+  },
+  "estimated_tax": {
+    "due_dates": [
+      "2026-04-15",
+      "2026-06-15",
+      "2026-09-15",
+      "2027-01-15"
+    ],
+    "no_penalty_if_owed_under": 1000,
+    "safe_harbor_prior_year_share": 1.0,
+    "safe_harbor_prior_year_share_high_agi": 1.1,
+    "high_agi_threshold": 150000,
+    "safe_harbor_current_year_share": 0.9,
+    "status": "verified (IRS Form 1040-ES rules)",
+    "sources": [
+      "https://www.irs.gov/forms-pubs/about-form-1040-es"
+    ]
+  },
+  "states": {
+    "ME": {
+      "name": "Maine",
+      "brackets_single": [
+        [
+          0,
+          0.058
+        ],
+        [
+          27400,
+          0.0675
+        ],
+        [
+          64850,
+          0.0715
+        ],
+        [
+          1000000,
+          0.0915
+        ]
+      ],
+      "standard_deduction_single": 15700,
+      "personal_exemption": 5300,
+      "dependent_gets_personal_exemption": false,
+      "status": "verify - Maine Revenue Services blocks automated downloads, so these come from secondary sources that cite the official 2026 schedule. Check against the MRS PDF before teaching. The 9.15% row is the 2% surcharge on taxable income over $1 million.",
+      "not_modeled": [
+        "Phase-out of the standard deduction and personal exemption at higher incomes (starts above ~$102,250 for single filers per MRS withholding instructions)",
+        "Maine income modifications and credits"
+      ],
+      "sources": [
+        "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+        "https://tax.thomsonreuters.com/news/maine-announces-individual-income-tax-rate-schedules-personal-exemption-standard-deduction-for-2026/"
+      ],
+      "schedule_url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+      "phase_out_start_single": 102250
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "brackets_single": [],
+      "standard_deduction_single": 0,
+      "personal_exemption": 0,
+      "dependent_gets_personal_exemption": false,
+      "status": "verified - New Hampshire has no income tax on wages or self-employment income (its interest and dividends tax was repealed starting 2025)",
+      "sources": [
+        "https://www.revenue.nh.gov/"
+      ],
+      "schedule_url": "https://www.revenue.nh.gov/",
+      "phase_out_start_single": null
+    }
+  },
+  "references": {
+    "irs_rev_proc": "Rev. Proc. 2025-32",
+    "irs_inflation_release": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+    "ssa_wage_base": "https://www.ssa.gov/oact/cola/cbb.html",
+    "irs_se_tax": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+    "irs_gig_workers": "https://www.irs.gov/node/158061",
+    "irs_1040es": "https://www.irs.gov/forms-pubs/about-form-1040-es"
+  },
+  "temporary_deductions": {
+    "tips_max": 25000,
+    "overtime_max_single": 12500,
+    "last_year": 2028,
+    "status": "verify (OBBBA: 2025-2028, available without itemizing, does not reduce FICA)"
+  }
+}

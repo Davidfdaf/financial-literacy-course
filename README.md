@@ -1,2 +1,48 @@
-# financial-literacy-course
-a set of notebooks introducing high school students to critical topics of financial literacy
+# Data-Driven Financial Literacy
+
+A high school personal finance course that backs up each lesson with real public data. Students
+open a notebook in Google Colab, move sliders to enter their own numbers, and see the charts change.
+
+The tax examples use **Maine**, with New Hampshire as a state with no income tax for comparison.
+*This is educational material, not financial advice.*
+
+## Units
+
+| Unit | Notebook | Open |
+|---|---|---|
+| 0. What did $20 buy? (inflation, and the Money Steps course map) | `Topics/unit_00_what_did_20_dollars_buy.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_00_what_did_20_dollars_buy.ipynb) |
+| 1A. Your paycheck | `Topics/unit_01a_your_paycheck.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_01a_your_paycheck.ipynb) |
+| 1B. Working for yourself | `Topics/unit_01b_working_for_yourself.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_01b_working_for_yourself.ipynb) |
+| 2. Where does the money go? (budgeting) | `Topics/unit_02_where_does_the_money_go.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_02_where_does_the_money_go.ipynb) |
+| 3. Is your savings keeping up? (banking and saving) | `Topics/unit_03_is_your_savings_keeping_up.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_03_is_your_savings_keeping_up.ipynb) |
+
+The full course plan is in `Topics/to_add.py`. Earlier notebooks (expense ratios, spending rules in
+retirement, deferring capital gains) are in `Topics/` and are planned as later or honors material.
+
+The **Money Steps** framework used throughout is adapted from the
+[r/personalfinance wiki](https://www.reddit.com/r/personalfinance/wiki/commontopics/) and
+[The Money Guy Show's Financial Order of Operations](https://moneyguy.com/).
+
+## Layout
+
+- `edu_data.py`, `edu_tax.py`, `edu_finance.py`, `edu_course.py`: shared code the notebooks import
+- `Datasets/`: yearly tax figures (`tax_params_YYYY.json`), other cited facts (`course_facts.json`),
+  and `cache/`, saved copies of every downloaded data series so class works offline
+- `tests/`: run `python tests/test_edu_tax.py` and `python tests/test_edu_finance.py`
+- `tools/`: the scripts that generate the unit notebooks (see `tools/README.md`)
+- `ANNUAL_UPDATES.md`: what to update each year when tax rules and data change
+
+## Running locally
+
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt jupyter
+jupyter notebook Topics/
+```
+
+The spending-rules notebook uses the FRED API: set a `FRED_API_KEY` environment variable
+(free key at https://fred.stlouisfed.org/docs/api/api_key.html). The unit notebooks need no key.
+
+## License
+
+MIT

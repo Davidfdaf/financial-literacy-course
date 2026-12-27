@@ -1,0 +1,10 @@
+# Course notebooks (Units 0+). Colab already has everything except what's marked.
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+ipywidgets>=8.0
+# Older/honors notebooks
+yfinance
+fredapi
+xlrd>=2.0.1
+openpyxl
