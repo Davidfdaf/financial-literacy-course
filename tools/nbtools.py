@@ -8,7 +8,7 @@ import sys
 import subprocess
 from pathlib import Path
 
-REPO_URL = "https://github.com/NS-Coding/financial-literacy-course.git"
+REPO_URL = "https://github.com/Davidfdaf/financial-literacy-course.git"
 REPO_BRANCH = "main"
 
 if "google.colab" in sys.modules:
@@ -85,6 +85,6 @@ class Notebook:
 
 
 def colab_badge(filename):
-    url = ("https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/"
+    url = ("https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/"
            f"Topics/{filename}")
     return f"[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({url})"

@@ -22,7 +22,7 @@ def code(text):
 md(r"""
 # Unit 0: What did \$20 buy back then?
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_00_what_did_20_dollars_buy.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_00_what_did_20_dollars_buy.ipynb)
 
 **In this notebook you will:**
 0. Meet the **Money Steps**, the map for this whole course
@@ -52,7 +52,7 @@ import sys
 import subprocess
 from pathlib import Path
 
-REPO_URL = "https://github.com/NS-Coding/financial-literacy-course.git"
+REPO_URL = "https://github.com/Davidfdaf/financial-literacy-course.git"
 REPO_BRANCH = "main"
 
 if "google.colab" in sys.modules:

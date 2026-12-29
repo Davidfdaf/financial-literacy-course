@@ -10,11 +10,11 @@ The tax examples use **Maine**, with New Hampshire as a state with no income tax
 
 | Unit | Notebook | Open |
 |---|---|---|
-| 0. What did $20 buy? (inflation, and the Money Steps course map) | `Topics/unit_00_what_did_20_dollars_buy.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_00_what_did_20_dollars_buy.ipynb) |
-| 1A. Your paycheck | `Topics/unit_01a_your_paycheck.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_01a_your_paycheck.ipynb) |
-| 1B. Working for yourself | `Topics/unit_01b_working_for_yourself.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_01b_working_for_yourself.ipynb) |
-| 2. Where does the money go? (budgeting) | `Topics/unit_02_where_does_the_money_go.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_02_where_does_the_money_go.ipynb) |
-| 3. Is your savings keeping up? (banking and saving) | `Topics/unit_03_is_your_savings_keeping_up.ipynb` | [Colab](https://colab.research.google.com/github/NS-Coding/financial-literacy-course/blob/main/Topics/unit_03_is_your_savings_keeping_up.ipynb) |
+| 0. What did $20 buy? (inflation, and the Money Steps course map) | `Topics/unit_00_what_did_20_dollars_buy.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_00_what_did_20_dollars_buy.ipynb) |
+| 1A. Your paycheck | `Topics/unit_01a_your_paycheck.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_01a_your_paycheck.ipynb) |
+| 1B. Working for yourself | `Topics/unit_01b_working_for_yourself.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_01b_working_for_yourself.ipynb) |
+| 2. Where does the money go? (budgeting) | `Topics/unit_02_where_does_the_money_go.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_02_where_does_the_money_go.ipynb) |
+| 3. Is your savings keeping up? (banking and saving) | `Topics/unit_03_is_your_savings_keeping_up.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_03_is_your_savings_keeping_up.ipynb) |
 
 The full course plan is in `Topics/to_add.py`. Earlier notebooks (expense ratios, spending rules in
 retirement, deferring capital gains) are in `Topics/` and are planned as later or honors material.
