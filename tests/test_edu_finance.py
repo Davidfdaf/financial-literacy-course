@@ -264,6 +264,43 @@ def test_scorecard_tables():
     assert not unh.duplicated(["level", "cip"]).any()
 
 
+def test_stock_history_matches_prices_and_dividends():
+    # Rebuild each month's real return from the price, dividend, and CPI columns
+    import edu_data
+    price, cpi = edu_data._shiller_column(1, "price"), edu_data._shiller_column(4, "CPI")
+    raw = pd.read_csv(edu_data.CACHE_DIR.parent / "shiller_stock_data.csv", dtype=str)
+    raw = raw[raw["Date"].notna() & raw["Total  Return  Price"].notna()]
+    dividend = pd.to_numeric(raw["Dividend D"].str.replace(",", "")).ffill().to_numpy() / 12
+    rebuilt = ((price + dividend) / cpi) / (price / cpi).shift() - 1
+    gap = (edu_data.stock_history().pct_change() - rebuilt).abs()
+    assert gap.max() < 0.005, gap.idxmax()
+
+
+def test_after_fee_matches_sec_example():
+    # SEC bulletin: $100,000 growing 4% a year for 20 years is about $208,000 with a 0.25% fee, $179,000 with 1%
+    index = pd.Series([1.04 ** (m / 12) for m in range(241)], index=pd.date_range("2000-01-01", periods=241, freq="MS"))
+    assert approx(100_000 * f.after_fee(index, 0.0025).iloc[-1], 208_000, 1_000)
+    assert approx(100_000 * f.after_fee(index, 0.01).iloc[-1], 179_000, 1_000)
+    assert f.after_fee(index, 0).equals(index)
+
+
+def test_stock_picks_simulation():
+    import numpy as np
+    one, many = f.simulate_stock_picks(1, people=2000), f.simulate_stock_picks(100, people=2000)
+    assert np.median(one["picks"]) < np.median(many["picks"])                     # typical single stock lags
+    assert (one["picks"] < one["market"]).mean() > 0.6
+    spread = lambda r: np.std(np.log(r["picks"] / r["market"]))
+    assert spread(many) < spread(one) / 3                                         # more stocks, less luck
+    every = f.simulate_stock_picks(500, people=50)
+    assert np.allclose(every["picks"], every["market"])
+
+
+def test_without_months_by_hand():
+    index = _monthly([100, 200, 100, 110])                                        # +100%, -50%, +10%
+    assert approx(f.without_months(index), 1.1) and approx(f.without_months(index, best=1), 0.55)
+    assert approx(f.without_months(index, worst=1), 2.2) and approx(f.without_months(index, 1, 1), 1.1)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

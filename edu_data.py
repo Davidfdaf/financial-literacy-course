@@ -270,7 +270,14 @@ def stock_history() -> pd.Series:
     matter, not the level. Prices are averages for each month, and no fees or
     taxes are taken out. Reads ``Datasets/shiller_stock_data.csv``.
     """
-    return _shiller_column(9, "Real total return")
+    total = _shiller_column(9, "Real total return")
+    # The file was joined from two downloads stated in different years' dollars,
+    # which shows up as a false 13% jump (January 2022). Work out which dollars
+    # each row uses, and put every row in the newest ones.
+    price, cpi, real_price = (_shiller_column(c, n) for c, n in [(1, "price"), (4, "CPI"), (7, "real price")])
+    base = real_price * cpi / price
+    jumps = (base / base.shift()).where(lambda x: (x - 1).abs() > 0.01, 1.0).fillna(1.0).cumprod()
+    return (total * jumps.iloc[-1] / jumps).rename("Real total return")
 
 
 def bond_history() -> pd.Series:
@@ -304,6 +311,18 @@ def scorecard(table: str) -> pd.DataFrame:
     if table not in files:
         raise ValueError(f"Pick one of {list(files)}")
     return pd.read_csv(CACHE_DIR / files[table])
+
+
+OECD_COUNTRIES = {"US": "United States", "JP": "Japan", "DE": "Germany", "GB": "United Kingdom", "FR": "France",
+                  "IT": "Italy", "ES": "Spain", "CA": "Canada", "AU": "Australia", "SE": "Sweden"}
+
+
+def world_stock_prices(refresh: bool = False) -> pd.DataFrame:
+    """Monthly stock price index for ten countries (OECD, through FRED).
+
+    Each country's own currency. Prices only: no dividends, and not adjusted
+    for inflation, so only compare the ups and downs."""
+    return pd.DataFrame({name: fred(f"SPASTT01{code}M661N", refresh=refresh) for code, name in OECD_COUNTRIES.items()})
 
 
 def _parse_fred_csv(text: str, series_id: str) -> pd.Series:

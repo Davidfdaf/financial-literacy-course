@@ -146,6 +146,10 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `fafsa` | 2027-28 form | **Every October**, when the next form opens |
 | `maine_free_college` | Tuition-free community college | **Every year:** check the MCCS page |
 | `college_scorecard` | Graduating years and dollar year of the college data | Whenever you run `tools/refresh_scorecard.py`. Copy the years from the "Cohort Map" tabs of the Scorecard data dictionary |
+| `fund_fees` | 0.05% index, 0.64% active (2025) | **Every March,** when ICI publishes its fee report |
+| `active_funds_lag` | 79% over 1 year, 89% over 5 (2025) | **Every March,** when S&P publishes the year-end SPIVA report. Confirm the 5-year figure against Report 1a |
+| `stocks_vs_tbills`, `frequent_traders` | Published studies | No updates needed |
+| `sec_fee_bulletin` | Link only | If the link breaks |
 | `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
@@ -180,7 +184,9 @@ The household spending survey comes out each September, so a January refresh pic
 
 **College costs, debt, and pay (Unit 7):** run `python tools/refresh_scorecard.py` (about a 100 MB download). It rebuilds the three `scorecard_*.csv` files. Then update `college_scorecard` in `course_facts.json`.
 
-**Stock and bond history (Units 4 and 9)** is not downloaded automatically. `Datasets/shiller_stock_data.csv` was saved by hand from [Robert Shiller's data page](http://www.econ.yale.edu/~shiller/data.htm) and currently ends in November 2024. To update it, export the data sheet to CSV with the same column names, then run `python tests/test_edu_finance.py`: `edu_data.stock_history()` stops with an error if months are missing. Afterward, reread the text that describes results in words: "Reading the chart" in Unit 4 Part 3, and the notes after each chart in Unit 9.
+**Stock prices by country (Unit 10):** run `edu_data.world_stock_prices(refresh=True)`.
+
+**Stock and bond history (Units 4, 9, and 10)** is not downloaded automatically. `Datasets/shiller_stock_data.csv` was saved by hand from [Robert Shiller's data page](http://www.econ.yale.edu/~shiller/data.htm) and currently ends in November 2024. To update it, export the data sheet to CSV with the same column names, then run `python tests/test_edu_finance.py`: `edu_data.stock_history()` stops with an error if months are missing. Replace the **whole** file instead of adding rows at the bottom: the saved file was joined from two downloads in different years' dollars, which created a false 13% jump in January 2022. `stock_history()` corrects this, and a test checks it. Afterward, reread the text that describes results in words: "Reading the chart" in Unit 4 Part 3, and the notes after each chart in Units 9 and 10.
 
 Then check:
 - **A year with missing months.** `annual_average()` fills only a **single** missing month and drops years with bigger gaps, so the notebooks fall back to the last complete year. The notebooks automatically mention any filled month (currently October 2025, which BLS skipped because of the government shutdown).

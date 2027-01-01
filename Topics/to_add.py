@@ -717,7 +717,13 @@ to_add_original_backup.py.
 # MISCONCEPTION CHECK: "A 1% fee is small."
 #
 # DATA NOTEBOOKS
-#   [DONE/FIX] (S) Impact of expense ratios.ipynb
+#   [DONE] unit_10_diversification_and_fees.ipynb  (sliders)
+#       - Fees over 5-50 years across every start month since 1871, in real
+#         dollars; picking stocks in a made-up market; longest recovery by
+#         country (OECD); missing the best AND worst months; choosing a fund
+#       - Country data is OECD, not msci_world_*.xls: MSCI's files say they
+#         can't be used without written permission
+#   [DONE/REPLACED by unit 10] (S) Impact of expense ratios.ipynb
 #       - Convert to real terms; show the result as a function of years and
 #         across many start dates (currently one 1990-2022 window, which
 #         flatters the result); add monthly contributions, a horizon slider,
@@ -726,9 +732,9 @@ to_add_original_backup.py.
 #         (auto_adjust now defaults to True and a list returns MultiIndex
 #         columns). Use a string ticker with auto_adjust=False; note that
 #         `end` is exclusive
-#   [TODO] (S) "Missing the best 10 days" - ^SP500TR; also show the worst days
+#   [DONE, with months] (S) "Missing the best 10 days" - ^SP500TR; also show the worst days
 #       to be fair; cite Barber & Odean and Mind the Gap
-#   [TODO] (M) Single stocks vs the index - portfolio volatility vs number of
+#   [DONE, simulated] (M) Single stocks vs the index - portfolio volatility vs number of
 #       stocks; label any current-constituents universe as survivorship-biased
 #   [TODO - move into repo] (M) asset class diversification.ipynb (currently
 #       only at localhost .../Financial Literacy Class/diversification/):

@@ -432,3 +432,46 @@ def car_cost(price: float, down: float, apr: float, months: int, yearly_costs: f
     worth = price * (1 - value_lost_per_year) ** years
     parts = {"Value lost": price - worth, "Loan interest": interest, "Insurance, gas, and repairs": yearly_costs * years}
     return {**parts, "Total": sum(parts.values()), "Worth at the end": worth}
+
+
+# ---------------------------------------------------------------------------
+# Diversification and fees (Unit 10)
+# ---------------------------------------------------------------------------
+def after_fee(index: pd.Series, fee: float) -> pd.Series:
+    """A monthly total-return index after a yearly fee (0.01 = 1%), taken out a
+    little every month."""
+    import numpy as np
+
+    return index * (1 - fee) ** (np.arange(len(index)) / 12)
+
+
+def simulate_stock_picks(picks: int, years: int = 20, stocks: int = 500, people: int = 1000,
+                         market_return: float = 0.07, market_swing: float = 0.16,
+                         own_swing: float = 0.40, seed: int = 0) -> dict:
+    """A made-up stock market, to show what owning more stocks does.
+
+    Every stock has the same expected return (``market_return``), shares the
+    market's ups and downs (``market_swing``), and has its own luck on top
+    (``own_swing``). Each person splits $1 evenly among ``picks`` random stocks
+    and holds them. Each person gets their own version of the market.
+
+    Returns arrays of ending values: ``picks``, ``market`` (owning every stock
+    equally), and ``one_stock`` (a single typical stock per person)."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    swing = np.sqrt(years)
+    mine, market, single = np.empty(people), np.empty(people), np.empty(people)
+    for i in range(people):
+        shared = np.log(1 + market_return) * years - market_swing ** 2 / 2 * years + market_swing * swing * rng.standard_normal()
+        own = -own_swing ** 2 / 2 * years + own_swing * swing * rng.standard_normal(stocks)
+        values = np.exp(shared + own)
+        mine[i], market[i], single[i] = values[:picks].mean(), values.mean(), values[0]   # stocks are in random order
+    return {"picks": mine, "market": market, "one_stock": single}
+
+
+def without_months(index: pd.Series, best: int = 0, worst: int = 0) -> float:
+    """Growth of $1 if you missed the ``best`` and/or ``worst`` months."""
+    change = index.pct_change().dropna()
+    skip = change.nlargest(best).index.union(change.nsmallest(worst).index)
+    return float((1 + change.drop(skip)).prod())

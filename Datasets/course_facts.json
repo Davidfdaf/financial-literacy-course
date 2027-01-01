@@ -183,5 +183,46 @@
     "url": "https://collegescorecard.ed.gov/data/",
     "note": "Years from the Scorecard data dictionary's cohort maps. Update with tools/refresh_scorecard.py.",
     "status": "read from the data dictionary, January 2027"
+  },
+  "stocks_vs_tbills": {
+    "below_tbills": 0.58,
+    "wealth_share": 0.04,
+    "period": "1926-2016",
+    "source": "Bessembinder (2018), Do stocks outperform Treasury bills?, Journal of Financial Economics",
+    "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "frequent_traders": {
+    "traders": 0.114,
+    "market": 0.179,
+    "households": 66465,
+    "period": "1991-1996",
+    "source": "Barber and Odean (2000), Trading Is Hazardous to Your Wealth, Journal of Finance",
+    "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "active_funds_lag": {
+    "one_year": 0.79,
+    "five_year": 0.89,
+    "year": 2025,
+    "source": "S&P Dow Jones Indices, SPIVA U.S. Scorecard",
+    "url": "https://www.spglobal.com/spdji/en/spiva/article/spiva-us/",
+    "status": "one-year figure from the Year-End 2025 report by web search; five-year figure from S&P pages, confirm against Report 1a"
+  },
+  "fund_fees": {
+    "index": 0.0005,
+    "active": 0.0064,
+    "all_equity_2000": 0.0099,
+    "all_equity": 0.004,
+    "year": 2025,
+    "source": "Investment Company Institute, Trends in the Expenses and Fees of Funds, 2025",
+    "url": "https://www.ici.org/files/2026/per32-01.pdf",
+    "note": "Asset-weighted averages for stock mutual funds; active is domestic equity.",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "sec_fee_bulletin": {
+    "source": "SEC, How Fees and Expenses Affect Your Investment Portfolio",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+    "status": "verified by web search of the source, January 2027"
   }
 }
