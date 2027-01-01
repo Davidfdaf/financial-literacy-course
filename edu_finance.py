@@ -524,3 +524,125 @@ def compare_accounts(pretax_yearly: float, years: int, tax_now: float, tax_later
     return {"Roth": after_tax * growth,
             "Traditional": pretax_yearly * growth * (1 - tax_later),
             "Taxable": taxable_account(after_tax, years, real_return, **taxable)}
+
+
+def rent_or_buy(price: float, rent: float, years: int, down: float = 0.10, mortgage_rate: float = 0.07,
+                home_growth: float = 0.035, rent_growth: float = 0.03, invest_return: float = 0.085,
+                inflation: float = 0.025, property_tax: float = 0.011, upkeep: float = 0.01,
+                insurance: float = 0.005, renters_insurance: float = 200, buy_cost: float = 0.03,
+                sell_cost: float = 0.06, pmi: float = 0.006, loan_years: int = 30,
+                renter_saves: float = 1.0) -> pd.DataFrame:
+    """Wealth of a buyer and a renter with identical budgets, year by year.
+
+    The renter invests the down payment and closing costs. After that, whoever
+    has the cheaper month invests the difference. ``buyer`` assumes selling at
+    the end of that year. Yearly rates are decimals and NOT adjusted for
+    inflation; wealth is in today's dollars. ``renter_saves`` is the share of any
+    monthly savings the renter really invests (the rest is spent). Mortgage insurance (``pmi``) stops
+    once the loan is 80% of the purchase price. Leaves out income taxes.
+    """
+    loan = price * (1 - down)
+    payment = loan_payment(loan, mortgage_rate, loan_years * 12)
+    grow = (1 + invest_return) ** (1 / 12)
+    renter, buyer_side, balance, rows = price * (down + buy_cost), 0.0, loan, []
+    for m in range(years * 12):
+        if m == loan_years * 12:
+            payment = 0.0
+        y = m // 12
+        value = price * (1 + home_growth) ** (m / 12)
+        own = (payment + value * (property_tax + upkeep + insurance) / 12
+               + (loan * pmi / 12 if balance > 0.8 * price + 1e-9 else 0.0))
+        rent_now = rent * (1 + rent_growth) ** y + renters_insurance / 12 * (1 + inflation) ** y
+        renter = (renter + renter_saves * max(0.0, own - rent_now)) * grow
+        buyer_side = (buyer_side + max(0.0, rent_now - own)) * grow
+        balance = max(0.0, balance * (1 + mortgage_rate / 12) - payment)
+        if m % 12 == 11:
+            sale = price * (1 + home_growth) ** (y + 1) * (1 - sell_cost) - balance
+            real = (1 + inflation) ** (y + 1)
+            rows.append({"year": y + 1, "buyer": (sale + buyer_side) / real, "renter": renter / real,
+                         "own_cost": own, "rent_cost": rent_now})
+    return pd.DataFrame(rows).set_index("year")
+
+
+def claiming_factor(age: float, full_age: float = 67) -> float:
+    """Share of the full Social Security benefit for starting at ``age`` (62-70)."""
+    if not 62 <= age <= 70:
+        raise ValueError("Social Security retirement benefits start between 62 and 70.")
+    months = round((full_age - age) * 12)
+    if months <= 0:
+        return 1 - months * 0.08 / 12
+    return 1 - min(months, 36) * 5 / 900 - max(0, months - 36) * 5 / 1200
+
+
+def social_security(earnings: float, years_worked: int, rules: dict, claim_age: float = 67) -> float:
+    """Estimated monthly retirement benefit, in today's dollars.
+
+    Assumes the same wage-adjusted ``earnings`` in every year worked. The
+    formula averages the best 35 years, so missing years count as zero. Needs
+    40 credits (up to 4 a year). ``rules``: bend_points, rates, wage_base, credit.
+    """
+    credits = min(4, int(earnings // rules["credit"])) * years_worked
+    if credits < 40:
+        return 0.0
+    average = min(earnings, rules["wage_base"]) * min(years_worked, 35) / 35 / 12
+    first, second = rules["bend_points"]
+    r1, r2, r3 = rules["rates"]
+    full = r1 * min(average, first) + r2 * max(0.0, min(average, second) - first) + r3 * max(0.0, average - second)
+    return full * claiming_factor(claim_age)
+
+
+def spend_down(index: pd.Series, rate: float, years: int = 30, rule: str = "fixed", smoothing: float = 0.2) -> pd.DataFrame:
+    """Replay retirement withdrawals through every starting month in history.
+
+    Starts with $1 (today's buying power) and takes money out at the start of
+    each year. ``rule``:
+      fixed     ``rate`` of the STARTING balance every year, adjusted for inflation
+      flexible  ``rate`` of whatever is left
+      smoothed  80% last year's spending + 20% the flexible amount (a simple
+                version of how some college endowments decide)
+    Returns, per starting month: ending balance, years fully paid, and the
+    lowest and average yearly spending.
+    """
+    import numpy as np
+
+    values = index.to_numpy(dtype=float)
+    starts = len(values) - 12 * years
+    if starts <= 0:
+        return pd.DataFrame(columns=["ending", "lasted", "lowest", "average"], dtype=float)
+    wealth, last = np.ones(starts), np.full(starts, float(rate))
+    lasted, lowest, total = np.zeros(starts), np.full(starts, np.inf), np.zeros(starts)
+    for y in range(years):
+        if rule == "fixed":
+            want = np.full(starts, float(rate))
+        elif rule == "flexible":
+            want = rate * wealth
+        elif rule == "smoothed":
+            want = last if y == 0 else (1 - smoothing) * last + smoothing * rate * wealth
+        else:
+            raise ValueError("rule must be fixed, flexible or smoothed")
+        spend = np.minimum(want, wealth)
+        lasted += spend >= want - 1e-12
+        lowest, total, last = np.minimum(lowest, spend), total + spend, spend
+        at = np.arange(starts) + 12 * y
+        wealth = (wealth - spend) * values[at + 12] / values[at]
+    return pd.DataFrame({"ending": wealth, "lasted": lasted, "lowest": lowest, "average": total / years}, index=index.index[:starts])
+
+
+def ten_year_plan(pay: float, raise_rate: float, save_rate: float, match: float = 0.0, savings: float = 0.0,
+                  debt: float = 0.0, debt_rate: float = 0.0, debt_payment: float = 0.0,
+                  growth: float = 0.07, inflation: float = 0.025, years: int = 10) -> pd.DataFrame:
+    """A simple year-by-year plan: savings, debt, and net worth in today's dollars.
+
+    ``save_rate`` and ``match`` are shares of pay. ``debt_payment`` is monthly;
+    once the debt is gone, nothing extra is assumed to be saved.
+    """
+    rows, balance = [], debt
+    month_growth = (1 + growth) ** (1 / 12)
+    for y in range(years + 1):
+        real = (1 + inflation) ** y
+        rows.append({"year": y, "savings": savings / real, "debt": balance / real, "net_worth": (savings - balance) / real})
+        for _ in range(12):
+            savings = (savings + pay * (save_rate + match) / 12) * month_growth
+            balance = max(0.0, balance * (1 + debt_rate / 12) - debt_payment)
+        pay *= 1 + raise_rate
+    return pd.DataFrame(rows).set_index("year")

@@ -332,6 +332,52 @@ def test_taxable_account_known_answers():
     assert f(1000, 30, turnover=0.2) < f(1000, 30, turnover=0.0)
 
 
+def test_rent_or_buy_known_cases():
+    free = dict(property_tax=0, upkeep=0, insurance=0, renters_insurance=0, buy_cost=0, sell_cost=0, pmi=0, inflation=0)
+    # cash purchase, flat prices, no costs: the buyer ends with the house plus the saved rent
+    r = f.rent_or_buy(120_000, 1_000, 2, down=1.0, mortgage_rate=0.05, home_growth=0, rent_growth=0, invest_return=0, **free)
+    assert abs(r.loc[2, "buyer"] - 144_000) < 1e-6 and abs(r.loc[2, "renter"] - 120_000) < 1e-6
+    # a mortgage paid off on schedule leaves no balance
+    r = f.rent_or_buy(100_000, 0, 31, down=0.2, mortgage_rate=0.06, home_growth=0, rent_growth=0, invest_return=0, **free)
+    assert abs(r.loc[30, "buyer"] - 100_000) < 0.01 and abs(r.loc[31, "own_cost"]) < 1e-9
+    # selling after one year loses to renting when costs are high
+    r = f.rent_or_buy(400_000, 2_400, 10)
+    assert r.loc[1, "buyer"] < r.loc[1, "renter"]
+
+
+def test_social_security_by_hand():
+    assert abs(f.claiming_factor(62) - 0.70) < 1e-9 and abs(f.claiming_factor(70) - 1.24) < 1e-9
+    assert f.claiming_factor(67) == 1 and abs(f.claiming_factor(64) - 0.80) < 1e-9
+    rules = {"bend_points": [1_340, 8_077], "rates": [0.9, 0.32, 0.15], "wage_base": 192_300, "credit": 1_970}
+    # $48,000 a year = $4,000 a month: 0.9 x 1,340 + 0.32 x 2,660
+    assert abs(f.social_security(48_000, 35, rules) - 2_057.2) < 1e-6
+    assert f.social_security(48_000, 9, rules) == 0 < f.social_security(48_000, 10, rules)
+    assert f.social_security(500_000, 35, rules) == f.social_security(192_300, 35, rules)
+
+
+def test_spend_down_known_cases():
+    flat = pd.Series([1.0] * 500, index=pd.date_range("1900-01-01", periods=500, freq="MS"))
+    r = f.spend_down(flat, 0.05, 30)
+    assert (r["lasted"] == 20).all() and (r["ending"].abs() < 1e-9).all()
+    r = f.spend_down(flat, 0.10, 2, "flexible")
+    assert abs(r["ending"].iloc[0] - 0.81) < 1e-9 and abs(r["lowest"].iloc[0] - 0.09) < 1e-9
+    r = f.spend_down(flat, 0.10, 2, "smoothed")
+    assert abs(r["lowest"].iloc[0] - (0.8 * 0.10 + 0.2 * 0.09)) < 1e-9
+
+
+def test_ten_year_plan_known_case():
+    r = f.ten_year_plan(12_000, 0, 0.10, savings=100, debt=1_200, debt_payment=100, growth=0, inflation=0, years=2)
+    assert abs(r.loc[1, "net_worth"] - 1_300) < 1e-9 and abs(r.loc[2, "savings"] - 2_500) < 1e-9 and r.loc[2, "debt"] == 0
+
+
+def test_life_table():
+    import edu_data
+    t = edu_data.life_table()
+    assert list(t.index) == list(range(101)) and (t.loc[0] == 100_000).all()
+    assert (t.diff().dropna() < 0).all().all()
+    assert t.loc[90, "male"] == 20_201 and t.loc[90, "female"] == 31_379
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

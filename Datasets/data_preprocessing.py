@@ -64,15 +64,19 @@ def BTOP50_data():
 def shiller_data():
     '''
     Datasource: http://www.econ.yale.edu/~shiller/data.htm
-    '''
-    result = REPO_ROOT
-    shiller_path = os.path.join(result, "Datasets", "shiller_stock_data.csv")
-    temp = pd.read_csv(shiller_path).iloc[:,[0,9,18]].dropna()
-    temp.loc[temp['Date'].str.len()==6,'Date'] = temp.loc[temp['Date'].str.len()==6,'Date']+'0'
-    temp['Date'] = temp['Date'].str.replace('-','').str.replace('.','')
-    temp['Date'] = pd.to_datetime(temp['Date'], format='%Y%m')
-    return temp.set_index('Date')
 
+    Monthly total-return indexes after inflation: stocks, then 10-year bonds.
+    Uses the course loaders, which correct two problems in the saved file:
+    October labelled as January, and a false 13% jump in January 2022.
+    '''
+    import sys
+    if REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
+    import edu_data
+    data = pd.concat([edu_data.stock_history(), edu_data.bond_history()], axis=1, join='inner')
+    data.columns = ['Stock', 'Long Bonds']
+    data.index.name = 'Date'
+    return data
 
 
 def international_stock_data():

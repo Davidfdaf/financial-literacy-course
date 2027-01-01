@@ -850,23 +850,26 @@ to_add_original_backup.py.
 #     cost, flexibility
 #   - Social Security: how benefits are earned, what share of income it
 #     replaces, claiming at 62 vs 67 vs 70. The trust fund is projected to run
-#     short around 2033-34, after which benefits would be cut to roughly
-#     77-80% unless Congress acts - not "it won't exist," not silence
+#     short in 2032 (retirement fund) or 2034 (combined), after which about
+#     78-83% of benefits could be paid unless Congress acts - not "it won't exist," not silence
 #   - Longevity: planning for a long life
 #   SELF-EMPLOYED PERSONA (10 min): self-employment tax earns Social Security
 #     credits - unreported cash income means lower future retirement and
 #     disability benefits
 #
 # DATA NOTEBOOKS
-#   [TODO] (L) Rent vs buy calculator - CSUSHPINSA vs CPI rent CUSR0000SEHA,
+#   *** [DONE] unit_12_the_long_horizon.ipynb  (sliders)
+#   [DONE] (L) Rent vs buy calculator - CSUSHPINSA vs CPI rent CUSR0000SEHA,
 #       price-to-rent ratio, MORTGAGE30US, Zillow ZHVI / ZORI for local metros
-#   [TODO] (M) Social Security - SSA OCACT replacement rates by earnings
+#   [DONE] (M) Social Security - SSA OCACT replacement rates by earnings
 #       level; AWI and bend points; claiming ages; Trustees Report trust fund
 #       ratio and depletion year
-#   [TODO] (S) Probability a 65-year-old reaches 90 - SSA period life table
+#   [DONE, CDC table] (S) Probability a 65-year-old reaches 90
 #
 # GO DEEPER (honors)
-#   [FIX] (M-L) spending_rules_in_retirement.ipynb - 4% rule vs Yale rule
+#   [REPLACED by unit 12 Part 4 and "Go deeper"; old file kept, still not
+#       runnable] (M-L) spending_rules_in_retirement.ipynb - 4% rule vs Yale
+#       rule. Its loader now uses the corrected stock history. Its problems:
 #       - !! Hard-coded FRED API key (already pushed to GitHub): rotate it,
 #         read from an environment variable, or use FRED's keyless CSV
 #         endpoint

@@ -21,6 +21,7 @@ The tax examples use **Maine**, with New Hampshire as a state with no income tax
 | 9. Is investing just gambling? (risk and reward) | `Topics/unit_09_replay_history.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_09_replay_history.ipynb) |
 | 10. Is a 1% fee small? (diversification, funds, and fees) | `Topics/unit_10_diversification_and_fees.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_10_diversification_and_fees.ipynb) |
 | 11. Where should your investments live? (accounts and taxes) | `Topics/unit_11_accounts_and_taxes.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_11_accounts_and_taxes.ipynb) |
+| 12. Decisions that last for decades (housing, Social Security, and retirement) | `Topics/unit_12_the_long_horizon.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_12_the_long_horizon.ipynb) |
 
 The full course plan is in `Topics/to_add.py`. Earlier notebooks (expense ratios, spending rules in
 retirement, deferring capital gains) are in `Topics/` and are planned as later or honors material.

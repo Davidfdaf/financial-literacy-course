@@ -167,36 +167,58 @@ ZORI_URL = "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_
 ZORI_STATES = ["ME", "NH", "VT", "MA", "RI", "CT"]  # saved copy keeps New England + the US
 
 
-def zillow_rent(regions: list[str] | None = None, refresh: bool = False, timeout: int = 60) -> pd.DataFrame:
-    """Monthly typical asking rent (dollars) by metro area; one column per area.
+ZHVI_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"
 
-    Region names look like "Portland, ME" or "United States". With no
-    ``regions`` every saved area is returned.
-    """
-    path = CACHE_DIR / "zillow_zori_metro_new_england.csv"
+
+def _zillow_metro(url, filename, what, regions, refresh, timeout) -> pd.DataFrame:
+    """Monthly Zillow data, one column per metro area; keeps New England + the US."""
+    path = CACHE_DIR / filename
     if refresh or not path.exists():
         try:
-            with urllib.request.urlopen(ZORI_URL, timeout=timeout) as response:
+            with urllib.request.urlopen(url, timeout=timeout) as response:
                 raw = pd.read_csv(io.BytesIO(response.read()))
             keep = raw[raw["StateName"].isin(ZORI_STATES) | (raw["RegionName"] == "United States")]
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             keep.to_csv(path, index=False)
         except Exception as err:
             if not path.exists():
-                raise RuntimeError("Could not download Zillow rent data and there is no saved copy.") from err
-            warnings.warn(f"Could not download Zillow rent data ({err}). Using the saved copy in {path}.")
+                raise RuntimeError(f"Could not download Zillow {what} data and there is no saved copy.") from err
+            warnings.warn(f"Could not download Zillow {what} data ({err}). Using the saved copy in {path}.")
     df = pd.read_csv(path)
-    wide = df.set_index("RegionName").drop(columns=["RegionID", "SizeRank", "RegionType", "StateName"])
-    rents = wide.T
-    rents.index = pd.to_datetime(rents.index)
-    rents.index.name = "date"
-    rents.columns.name = None
+    wide = df.set_index("RegionName").drop(columns=["RegionID", "SizeRank", "RegionType", "StateName"]).T
+    wide.index = pd.to_datetime(wide.index)
+    wide.index.name = "date"
+    wide.columns.name = None
     if regions:
-        missing = [r for r in regions if r not in rents.columns]
+        missing = [r for r in regions if r not in wide.columns]
         if missing:
-            raise ValueError(f"No Zillow rent data for {missing}. Areas available: {sorted(rents.columns)}")
-        rents = rents[regions]
-    return rents
+            raise ValueError(f"No Zillow {what} data for {missing}. Areas available: {sorted(wide.columns)}")
+        wide = wide[regions]
+    return wide
+
+
+def zillow_rent(regions: list[str] | None = None, refresh: bool = False, timeout: int = 60) -> pd.DataFrame:
+    """Monthly typical asking rent (dollars) by metro area; one column per area.
+
+    Region names look like "Portland, ME" or "United States". With no
+    ``regions`` every saved area is returned.
+    """
+    return _zillow_metro(ZORI_URL, "zillow_zori_metro_new_england.csv", "rent", regions, refresh, timeout)
+
+
+def zillow_home_value(regions: list[str] | None = None, refresh: bool = False, timeout: int = 60) -> pd.DataFrame:
+    """Monthly typical home value (dollars) by metro area, like ``zillow_rent``.
+    Houses and condos in the middle third of prices, smoothed."""
+    return _zillow_metro(ZHVI_URL, "zillow_zhvi_metro_new_england.csv", "home value", regions, refresh, timeout)
+
+
+def life_table() -> pd.DataFrame:
+    """Out of 100,000 people born, how many reach each age (0-100).
+
+    Columns: all, male, female. A "period" table: it uses one year's death
+    rates at every age, so it doesn't include future medical progress.
+    Source: CDC, United States Life Tables, 2024 (NVSR 75-5)."""
+    return pd.read_csv(CACHE_DIR.parent / "us_life_table_2024.csv", index_col="age")
 
 
 # ---------------------------------------------------------------------------

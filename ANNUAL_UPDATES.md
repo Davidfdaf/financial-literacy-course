@@ -160,6 +160,11 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `child_tax_credit` | \$2,300 (2027) | **Every year** |
 | `education_credit`, `roth_ira_rules` | \$2,500, 40% refundable; \$10,000 first home, 5 years, age 59½ | Only if the law changes |
 | `itemized_share` | 30.6% (2017), 9.5% (2022) | When newer IRS data is out |
+| `social_security` | 2027: bend points \$1,340 / \$8,077, wage base \$192,300, credit \$1,970 | **Every October,** when SSA announces next year's figures. Keep all of them from the same year |
+| `trust_fund` | 2032 and 78% (retirement fund); 2034 and 83% (combined) | **Every year,** when the Trustees Report comes out (June in 2026). Reread Unit 12 Part 2 afterward |
+| `life_table` and `Datasets/us_life_table_2024.csv` | 2024 | When the CDC publishes a new table (usually summer). Update the file, `edu_data.life_table()` and its test |
+| `home_buying` | Closing costs 2-5%; property tax 0.91% ME, 1.35% NH | Check yearly. Property tax estimates differ by source |
+| `withdrawal_rate` | Morningstar 3.9% for 2026 | **Every December.** News reports say 4.1% for 2027; confirm on Morningstar's site first |
 | `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
@@ -177,7 +182,8 @@ for s in ["CPIAUCNS", "CUUR0000SEEB", "CPIMEDSL", "CPIUFDSL", "CUSR0000SETA01",
           "SAVNRNJ", "SNDR", "NDR12MCD", "TB3MS",                   # Unit 3
           "TERMCBAUTO48NS", "MORTGAGE30US",                         # Unit 4 (Units 4 and 5 also use TERMCBCCINTNS)
           "LEU0252916700Q", "LEU0252917300Q", "LEU0254929400Q", "LEU0252919100Q", "CUSR0000SETA02",   # Unit 7
-          "CBBTCUSD"]:                                              # Unit 9 (also uses TB3MS, CPIAUCNS)
+          "CBBTCUSD",                                               # Unit 9 (also uses TB3MS, CPIAUCNS)
+          "CSUSHPINSA"]:                                            # Unit 12 (also uses MORTGAGE30US, CUSR0000SEHA)
     edu_data.fred(s, refresh=True)
 
 # Unit 2: household spending (all groups and categories) and Zillow rents
@@ -185,6 +191,7 @@ for group in edu_data.CE_GROUPS:
     for code in [*edu_data.CE_CATEGORIES, edu_data.CE_PAYROLL, "TOTALEXP"]:
         edu_data.fred(f"CXU{code}LB{group}M", refresh=True)
 edu_data.zillow_rent(refresh=True)
+edu_data.zillow_home_value(refresh=True)                            # Unit 12
 
 # Unit 3: every FDIC bank failure since 1934
 edu_data.fdic_bank_failures(refresh=True)
@@ -196,7 +203,7 @@ The household spending survey comes out each September, so a January refresh pic
 
 **Stock prices by country (Unit 10):** run `edu_data.world_stock_prices(refresh=True)`.
 
-**Stock and bond history (Units 4, 9, and 10)** is not downloaded automatically. `Datasets/shiller_stock_data.csv` was saved by hand from [Robert Shiller's data page](http://www.econ.yale.edu/~shiller/data.htm) and currently ends in November 2024. To update it, export the data sheet to CSV with the same column names, then run `python tests/test_edu_finance.py`: `edu_data.stock_history()` stops with an error if months are missing. Replace the **whole** file instead of adding rows at the bottom: the saved file was joined from two downloads in different years' dollars, which created a false 13% jump in January 2022. `stock_history()` corrects this, and a test checks it. Afterward, reread the text that describes results in words: "Reading the chart" in Unit 4 Part 3, and the notes after each chart in Units 9 and 10.
+**Stock and bond history (Units 4, 9, 10, 11, and 12)** is not downloaded automatically. `Datasets/shiller_stock_data.csv` was saved by hand from [Robert Shiller's data page](http://www.econ.yale.edu/~shiller/data.htm) and currently ends in November 2024. To update it, export the data sheet to CSV with the same column names, then run `python tests/test_edu_finance.py`: `edu_data.stock_history()` stops with an error if months are missing. Replace the **whole** file instead of adding rows at the bottom: the saved file was joined from two downloads in different years' dollars, which created a false 13% jump in January 2022. `stock_history()` corrects this, and a test checks it. Afterward, reread the text that describes results in words: "Reading the chart" in Unit 4 Part 3, and the notes after each chart in Units 9 and 10.
 
 Then check:
 - **A year with missing months.** `annual_average()` fills only a **single** missing month and drops years with bigger gaps, so the notebooks fall back to the last complete year. The notebooks automatically mention any filled month (currently October 2025, which BLS skipped because of the government shutdown).
@@ -216,7 +223,7 @@ These are written into law with an end date, or are known to change. When one ha
 | 1099-NEC threshold | Indexed for inflation from 2027 | Unit 1B (reads the tax file) |
 | Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 Part 4, `edu_finance.rap_payment` |
 | ACA enhanced premium subsidies | Status for 2026 was unclear; check before teaching marketplace costs | Unit 8 (outline) |
-| Social Security trust fund | Trustees Report (usually spring) updates the projected depletion year (currently ~2033–34) | Unit 12 (outline) |
+| Social Security trust fund | Trustees Report (usually spring) updates the projected depletion year (now 2032 for the retirement fund, 2034 combined) | Unit 12 Part 2, `trust_fund` in `course_facts.json` |
 | New Hampshire | Would need a model change only if NH adds an income tax | Units 1A, 1B |
 
 ---
