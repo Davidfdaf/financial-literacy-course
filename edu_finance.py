@@ -166,3 +166,269 @@ def after_tax_yield(rate: float, federal_rate: float, state_rate: float, treasur
 def yearly_fee_cost(per_event: float, events_per_year: float) -> float:
     """What a repeated fee costs in a year (e.g. overdrafts or check cashing)."""
     return per_event * events_per_year
+
+
+# ---------------------------------------------------------------------------
+# Compounding, loans, and replaying history (Unit 4; reused by later units)
+# ---------------------------------------------------------------------------
+def monthly_plan(years_before: float, years_paying: float, years_after: float, amount: float):
+    """Monthly contributions: nothing, then ``amount`` a month, then nothing.
+
+    Someone who invests $50 a month from 18 to 28 and holds until 65 is
+    ``monthly_plan(0, 10, 37, 50)``.
+    """
+    import numpy as np
+
+    return np.repeat([0.0, float(amount), 0.0],
+                     [round(12 * y) for y in (years_before, years_paying, years_after)])
+
+
+def grow_contributions(contributions, annual_return: float):
+    """Balance at the end of each month at a steady yearly return.
+
+    Each contribution goes in at the START of its month. ``annual_return`` is a
+    decimal, and is what you earn over a full year (an APY).
+    """
+    import numpy as np
+
+    growth = (1 + annual_return) ** (1 / 12)
+    balance, path = 0.0, []
+    for c in contributions:
+        balance = (balance + c) * growth
+        path.append(balance)
+    return np.array(path)
+
+
+def replay_history(index: pd.Series, contributions) -> pd.Series:
+    """Run one saving plan through every stretch of history that is long enough.
+
+    ``index`` is a monthly total-return index (inflation-adjusted, to get answers
+    in today's buying power). ``contributions[m]`` is invested at month ``m`` of
+    the plan, and the result is measured one month after the last entry. For a
+    single deposit held 10 years, use ``[1000] + [0] * 119``.
+
+    Returns the ending value for every possible starting month. Neighboring
+    starting months share most of their history, so they are NOT independent
+    tries. Empty if history is shorter than the plan.
+    """
+    import numpy as np
+
+    contributions = np.asarray(contributions, dtype=float)
+    values = index.to_numpy(dtype=float)
+    months = len(contributions)
+    starts = len(values) - months
+    if months == 0:
+        raise ValueError("contributions is empty")
+    if starts <= 0:
+        return pd.Series(dtype=float, index=index.index[:0])
+    # Shares bought by each plan = sum of contribution / price over its months
+    shares = np.correlate(1 / values[:-1], contributions, mode="valid")
+    return pd.Series(shares * values[months:], index=index.index[:starts])
+
+
+def loan_payment(principal: float, apr: float, months: int) -> float:
+    """Fixed monthly payment on a loan. ``apr`` is a decimal (0.07 for 7%)."""
+    rate = apr / 12
+    if rate == 0:
+        return principal / months
+    return principal * rate / (1 - (1 + rate) ** -months)
+
+
+def loan_schedule(principal: float, apr: float, months: int, extra: float = 0.0) -> pd.DataFrame:
+    """Month-by-month loan: payment, interest, principal paid, balance left.
+
+    ``extra`` is paid on top of the regular payment every month, so the loan can
+    end early."""
+    regular = loan_payment(principal, apr, months)
+    rows, balance = [], float(principal)
+    for month in range(1, months + 1):
+        interest = balance * apr / 12
+        paid = min(balance, regular + extra - interest)
+        if month == months:
+            paid = balance  # clears any leftover from rounding
+        balance -= paid
+        rows.append({"month": month, "payment": interest + paid, "interest": interest,
+                     "principal": paid, "balance": balance})
+        if balance < 0.005:
+            break
+    return pd.DataFrame(rows).set_index("month")
+
+
+# ---------------------------------------------------------------------------
+# Credit cards and short-term loans (Unit 5)
+# ---------------------------------------------------------------------------
+def minimum_payment(balance: float, apr: float, percent: float = 0.01, floor: float = 25.0) -> float:
+    """A common minimum payment: ``percent`` of the balance plus this month's
+    interest, but at least ``floor`` (or the whole balance, if that's less)."""
+    interest = balance * apr / 12
+    return min(balance + interest, max(floor, balance * percent + interest))
+
+
+def card_payoff(balance: float, apr: float, payment: float | None = None, percent: float = 0.01,
+                floor: float = 25.0, max_months: int = 1200) -> pd.DataFrame:
+    """Pay down a credit card with no new purchases, month by month.
+
+    With ``payment`` it pays that fixed amount; without it, it pays only the
+    minimum, which shrinks as the balance does. Interest is added monthly (real
+    cards add it daily, which costs slightly more).
+
+    ``.attrs["paid_off"]`` is False if the payment never covers the interest;
+    the table then stops after the first month.
+    """
+    if payment is not None and payment <= balance * apr / 12:
+        interest = balance * apr / 12
+        out = pd.DataFrame([{"month": 1, "payment": payment, "interest": interest,
+                             "balance": balance + interest - payment}]).set_index("month")
+        out.attrs["paid_off"] = False
+        return out
+    rows = []
+    while balance > 0.005 and len(rows) < max_months:
+        interest = balance * apr / 12
+        due = minimum_payment(balance, apr, percent, floor) if payment is None else payment
+        paid = min(balance + interest, due)
+        balance += interest - paid
+        rows.append({"month": len(rows) + 1, "payment": paid, "interest": interest, "balance": balance})
+    out = pd.DataFrame(rows, columns=["month", "payment", "interest", "balance"]).set_index("month")
+    out.attrs["paid_off"] = balance <= 0.005
+    return out
+
+
+def fee_as_apr(fee: float, borrowed: float, days: float) -> float:
+    """Turn a flat fee into a yearly rate (APR), as a decimal.
+
+    $15 on $100 for 14 days -> 3.91, or 391%."""
+    return fee / borrowed * 365 / days
+
+
+# ---------------------------------------------------------------------------
+# Risk and reward (Unit 9)
+# ---------------------------------------------------------------------------
+def mix_index(stocks: pd.Series, bonds: pd.Series, stock_share: float) -> pd.Series:
+    """Index for a stock/bond mix, put back to ``stock_share`` every month."""
+    both = pd.concat([stocks, bonds], axis=1, join="inner")
+    changes = both.pct_change().fillna(0)
+    return (1 + stock_share * changes.iloc[:, 0] + (1 - stock_share) * changes.iloc[:, 1]).cumprod()
+
+
+def hold_outcomes(index: pd.Series, years: int) -> pd.Series:
+    """What $1 became after ``years``, for every possible starting month.
+
+    Neighboring starting months overlap, so they are not independent tries."""
+    return (index.shift(-12 * years) / index).dropna()
+
+
+def crashes(index: pd.Series, drop: float = 0.3) -> pd.DataFrame:
+    """Every fall of at least ``drop`` from a high point until the old high is
+    reached again. ``recovered`` is blank if that hasn't happened yet."""
+    high = index.cummax()
+    rows = []
+    for _, spell in index.groupby(high.ne(high.shift()).cumsum()):
+        # each spell starts at a new high and lasts until the next one
+        fall = 1 - spell.min() / spell.iloc[0]
+        if fall >= drop:
+            after = index.index[index.index > spell.index[-1]]
+            end = after[0] if len(after) else pd.NaT
+            rows.append({"peak": spell.index[0], "bottom": spell.idxmin(), "recovered": end, "fall": fall,
+                         "years_to_recover": (end - spell.index[0]).days / 365.25})
+    return pd.DataFrame(rows, columns=["peak", "bottom", "recovered", "fall", "years_to_recover"])
+
+
+def expected_profit(stake: float, win_chance: float, win_profit: float) -> float:
+    """Average profit per bet: win ``win_profit`` or lose ``stake``."""
+    return win_chance * win_profit - (1 - win_chance) * stake
+
+
+def simulate_bets(bets: int, stake: float, win_chance: float, win_profit: float,
+                  people: int = 1000, seed: int = 0):
+    """Total profit for each of many people who each place the same ``bets``."""
+    import numpy as np
+
+    wins = np.random.default_rng(seed).binomial(bets, win_chance, size=people)
+    return wins * win_profit - (bets - wins) * stake
+
+
+# ---------------------------------------------------------------------------
+# College and cars (Unit 7)
+# ---------------------------------------------------------------------------
+def standard_plan_years(balance: float, tiers) -> int:
+    """Length of the federal Tiered Standard plan. ``tiers`` is a list of
+    [balance must be under this, years]; the last limit is None."""
+    return next(years for limit, years in tiers if limit is None or balance < limit)
+
+
+def rap_payment(agi: float, dependents: int = 0) -> float:
+    """Monthly payment on the federal Repayment Assistance Plan (RAP).
+
+    Income of $10,000 or less pays $10. Above that, 1% of income up to $20,000,
+    2% up to $30,000, and so on to 10% above $100,000, divided by 12, minus $50
+    per dependent, and never less than $10."""
+    import math
+
+    if agi <= 10_000:
+        return 10.0
+    share = min(10, math.ceil(agi / 10_000) - 1) / 100
+    return max(10.0, agi * share / 12 - 50 * dependents)
+
+
+def rap_schedule(balance: float, apr: float, agi: float, raise_rate: float = 0.03,
+                 dependents: int = 0) -> pd.DataFrame:
+    """Repay a loan on RAP, one row per year.
+
+    Interest the payment doesn't cover is waived. If less than $50 of principal
+    is paid in a month, the government tops it up to $50 (or to the size of the
+    payment, if smaller). Anything left after 30 years is forgiven and reported
+    in ``.attrs["forgiven"]``. Income rises by ``raise_rate`` each year."""
+    rows, balance = [], float(balance)
+    for year in range(1, 31):
+        due = rap_payment(agi * (1 + raise_rate) ** (year - 1), dependents)
+        paid = months = 0
+        for _ in range(12):
+            interest = balance * apr / 12
+            payment = min(due, balance + interest)
+            principal = max(0.0, payment - interest)
+            principal = max(principal, min(50.0, payment))
+            balance = max(0.0, balance - principal)
+            paid += payment
+            months += 1
+            if balance < 0.005:
+                break
+        rows.append({"year": year, "monthly_payment": due, "paid": paid, "months": months, "balance": balance})
+        if balance < 0.005:
+            break
+    out = pd.DataFrame(rows).set_index("year")
+    out.attrs["forgiven"] = balance if balance >= 0.005 else 0.0
+    return out
+
+
+def career_path(years_in_school: float, cost_per_year: float, start_pay: float, later_pay: float,
+                horizon: int = 20, school_pay: float = 0.0):
+    """Running total of pay minus college costs at the end of each year.
+
+    While in school you pay ``cost_per_year`` and earn ``school_pay``. After
+    that, pay moves evenly from ``start_pay`` in the first year to ``later_pay``
+    in the fifth, then stays there. No taxes, loan interest, or inflation."""
+    import numpy as np
+
+    totals, total = [0.0], 0.0
+    for year in range(horizon):
+        if year < years_in_school:
+            total += school_pay - cost_per_year
+        else:
+            worked = min(year - years_in_school, 4)
+            total += start_pay + (later_pay - start_pay) * worked / 4
+        totals.append(total)
+    return np.array(totals)
+
+
+def car_cost(price: float, down: float, apr: float, months: int, yearly_costs: float,
+             years: int, value_lost_per_year: float) -> dict:
+    """Total cost of owning a car for ``years``, then selling it.
+
+    Cost = price paid + loan interest over those years + yearly costs - what the
+    car is worth at the end. Any loan balance left is paid off at the sale."""
+    interest = 0.0
+    if price > down:
+        interest = loan_schedule(price - down, apr, months)["interest"].iloc[:12 * years].sum()
+    worth = price * (1 - value_lost_per_year) ** years
+    parts = {"Value lost": price - worth, "Loan interest": interest, "Insurance, gas, and repairs": yearly_costs * years}
+    return {**parts, "Total": sum(parts.values()), "Worth at the end": worth}

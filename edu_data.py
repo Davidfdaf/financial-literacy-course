@@ -245,6 +245,67 @@ def fdic_bank_failures(refresh: bool = False, timeout: int = 60) -> pd.DataFrame
     return df.drop(columns=[c for c in ["ID"] if c in df.columns]).sort_values("date").reset_index(drop=True)
 
 
+# ---------------------------------------------------------------------------
+# Stock market history (Unit 4; reused by the investing units)
+# ---------------------------------------------------------------------------
+def _shiller_column(position: int, name: str) -> pd.Series:
+    """One column of Shiller's monthly file, with dates rebuilt and checked."""
+    raw = pd.read_csv(CACHE_DIR.parent / "shiller_stock_data.csv", dtype=str)
+    raw = raw[raw["Date"].notna() & raw["Total  Return  Price"].notna()]
+    # The file's Date labels lose October's zero ("1996-1") and one October is
+    # mislabeled as January, so number the months in order and check the years.
+    months = pd.date_range("1871-01-01", periods=len(raw), freq="MS", name="date")
+    if (raw["Date"].str[:4].astype(int).to_numpy() != months.year).any():
+        raise ValueError("shiller_stock_data.csv has missing or extra months")
+    values = raw.iloc[:, position].str.replace(",", "", regex=False).astype(float)
+    if values.isna().any():
+        raise ValueError(f"shiller_stock_data.csv has blanks in the {name} column")
+    return pd.Series(values.to_numpy(), index=months, name=name)
+
+
+def stock_history() -> pd.Series:
+    """Large U.S. stocks since 1871: monthly, dividends reinvested, inflation removed.
+
+    Robert Shiller's real total return price (S&P Composite). Only changes
+    matter, not the level. Prices are averages for each month, and no fees or
+    taxes are taken out. Reads ``Datasets/shiller_stock_data.csv``.
+    """
+    return _shiller_column(9, "Real total return")
+
+
+def bond_history() -> pd.Series:
+    """10-year U.S. Treasury bonds since 1871: monthly, interest reinvested,
+    inflation removed (Shiller's real total bond returns). Rounded to two
+    decimals in the file, so very early single months are approximate."""
+    return _shiller_column(18, "Real bond return")
+
+
+def cash_history() -> pd.Series:
+    """3-month Treasury bills since 1934, rolled over, inflation removed."""
+    from edu_finance import grow_savings
+
+    cpi = fred("CPIAUCNS").resample("MS").mean().interpolate(limit=1, limit_area="inside")
+    tbill = fred("TB3MS")
+    cpi = cpi.loc[tbill.index[0]:tbill.index[-1]]
+    return grow_savings(1.0, {"Real cash return": tbill}, cpi)["Real cash return"]
+
+
+# ---------------------------------------------------------------------------
+# College Scorecard (Unit 7): saved by tools/refresh_scorecard.py
+# ---------------------------------------------------------------------------
+def scorecard(table: str) -> pd.DataFrame:
+    """One of three small College Scorecard tables (U.S. Department of Education).
+
+    "majors"    typical debt and earnings by major, all U.S. schools
+    "programs"  the same for each program at Maine and New Hampshire schools
+    "schools"   yearly cost and graduation rate for Maine and New Hampshire
+    """
+    files = {"majors": "scorecard_majors_us.csv", "programs": "scorecard_programs.csv", "schools": "scorecard_schools.csv"}
+    if table not in files:
+        raise ValueError(f"Pick one of {list(files)}")
+    return pd.read_csv(CACHE_DIR / files[table])
+
+
 def _parse_fred_csv(text: str, series_id: str) -> pd.Series:
     if text.lstrip().startswith("<"):
         raise ValueError(

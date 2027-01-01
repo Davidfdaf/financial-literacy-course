@@ -432,20 +432,22 @@ to_add_original_backup.py.
 #   growth." (It costs far more than that.)
 #
 # DATA NOTEBOOKS
-#   *** [TODO] (S-M) "Start early: 18 vs 28"
-#       - Deterministic version, plus every historical start year from
-#         Shiller real returns: share of cohorts where the early starter wins
-#       - Reuses the Unit 9 rolling-window engine. Widgets: ages, amount
-#   [TODO] (S) Simple vs compound, Rule of 72, APR vs APY by compounding
-#       frequency
-#   [TODO] (S) Amortization chart (interest vs principal) for car and mortgage;
-#       36/72/84-month total cost. FRED TERMCBAUTO48NS, MORTGAGE30US.
-#       Widgets: price, rate, term
+#   *** [DONE] unit_04_start_early.ipynb  (sliders)
+#       - Simple vs compound, Rule of 72; APR vs APY in Go deeper
+#       - Early (18-28) vs Late (28-65), at a steady return and for every
+#         January start in Shiller's data (1871-1977 starts). FINDING: Early
+#         wins only 42% of starts, but gets close with ~1/4 of the money.
+#         Teach that, not "the early starter always wins"
+#       - Car loan amortization and 36-84 month total cost; mortgage with
+#         extra payments and student loan accrual in Go deeper
+#       - Engine: edu_finance.replay_history (any monthly plan through every
+#         stretch of history) + edu_data.stock_history. Reuse in Units 9-13
 #   [FIX]  growth rate and expense ratio-Copy1.ipynb
 #       - The cell labelled "compound interest loan - student loan" actually
 #         calculates SIMPLE interest with no payments. Reframe as above
-#       - Split the compounding part into compounding_and_loans.ipynb; the
-#         expense-ratio part duplicates the Unit 10 notebook - delete it
+#       - Compounding and loans are now covered by unit_04_start_early.ipynb;
+#         the expense-ratio part duplicates the Unit 10 notebook. Can be
+#         deleted once nothing else in it is wanted
 #
 # CAPSTONE PIECE: persona's first-year investing contribution and 40-year
 #   projection
@@ -490,18 +492,20 @@ to_add_original_backup.py.
 # MISCONCEPTION CHECK: "If I make the minimum payment, I'm fine."
 #
 # DATA NOTEBOOKS
-#   *** [TODO] (S) "The minimum payment trap"
-#       - $3k balance at ~21% APR: minimum (1% + interest, $25 floor) vs fixed
-#         $100 vs paid in full. Months to pay off and total interest.
-#         Widgets: balance, APR, payment
-#       - Companion chart: credit card APR vs savings rate vs fed funds rate.
-#         FRED TERMCBCCALLNS, TERMCBCCINTNS, SNDR, FEDFUNDS
+#   *** [DONE] unit_05_minimum_payment_trap.ipynb  (sliders)
+#       - $3k balance: minimum only vs freezing the first minimum vs a fixed
+#         payment; card APR vs savings rate since 2009
+#       - Credit score weights, utilization, first card, "who is building
+#         credit?" check; payday / late fee APRs, rollovers, BNPL
+#       - Go deeper: avalanche vs snowball, what a better score is worth
+#         (example rates), bankruptcy
+#       - Engine: edu_finance.card_payoff, minimum_payment, fee_as_apr
 #   [TODO] (M) Serious delinquency, ages 18-29 vs others - NY Fed Household
 #       Debt and Credit Report (xlsx)
 #   [TODO] (S) Total interest on a car loan / mortgage by FICO band - myFICO
 #       rate table, entered by hand with a citation
-#   [TODO] (S) Effective APR of a payday loan or BNPL late fees vs a credit
-#       card
+#   [DONE] (S) Effective APR of a payday loan or late fee vs a credit card
+#       (in the unit 5 notebook)
 #
 # CAPSTONE PIECE: persona's credit-building plan
 #
@@ -571,14 +575,20 @@ to_add_original_backup.py.
 #   "All college debt is good debt."
 #
 # DATA NOTEBOOKS
-#   *** [TODO] (M) "College debt vs earnings by major"
+#   *** [DONE] unit_07_college_and_cars.ipynb  (sliders)
+#       - Sticker vs net price for 45 ME/NH schools, debt vs pay by major
+#         (US, plus each ME/NH program), paths after high school including not
+#         finishing, loan plans, cost of owning a new vs used car
+#       - FINDING: for families under $30k, Bates, Bowdoin, and Colby had lower
+#         net prices than UMaine; debt varies little by major, pay a lot
+#       - Data: tools/refresh_scorecard.py (bulk files, no key needed)
+#       - Original plan:
 #       - Median debt vs earnings by school and field of study
 #       - Data: College Scorecard field-of-study API
 #         (api.data.gov/ed/collegescorecard/v1); NY Fed "Labor Market for
 #         Recent College Graduates". Widget: pick a school and major
-#   [TODO] (S) Student loan repayment: 10-year standard vs RAP (verify rules)
-#   [TODO] (S) New vs used cars - CPI CUSR0000SETA01 (new) and CUSR0000SETA02
-#       (used), plus a depreciation curve
+#   [DONE] (S) Student loan repayment: Tiered Standard vs RAP (in unit 7)
+#   [DONE] (S) New vs used cars (in unit 7; depreciation is a slider, not data)
 #
 # CAPSTONE PIECE: persona's post-high-school path and how it's paid for; car
 #   decision
@@ -653,7 +663,12 @@ to_add_original_backup.py.
 # MISCONCEPTION CHECK: "Stocks are just gambling."
 #
 # DATA NOTEBOOKS
-#   *** [TODO] (M) "Replay history: range of outcomes by holding period"
+#   *** [DONE] unit_09_replay_history.ipynb  (sliders)
+#       - FINDING: after inflation, stocks lost in ~31% of 1-year holds and
+#         ~0% of 20-year holds; bonds lost in ~24% of 20-year holds
+#       - Also covers crashes and recovery times, sports betting expected
+#         value, Bitcoin falls, and stock/bond mixes (Go deeper)
+#       - Original plan:
 #       - Real outcomes for 1, 5, 10, 20, 30 years for stocks, bonds, and
 #         bills: fan or box chart plus probability of loss
 #       - Teach: the spread of annualized returns shrinks with time while the
@@ -664,8 +679,8 @@ to_add_original_backup.py.
 #         11, 12 and 13
 #   [TODO] (S) Risk vs return scatter, 1928+ for stocks, T-bills, T-bonds, Baa
 #       corporates, real estate - Damodaran histretSP.xls
-#   [TODO] (S) Expected value of a $10 sports bet / lottery ticket vs $10
-#       invested, repeated 1,000 times
+#   [DONE] (S) Expected value of a sports bet vs the same money invested (in
+#       the unit 9 notebook). Lottery ticket version still possible
 #
 # CAPSTONE PIECE: persona's goals sorted by time horizon
 
@@ -930,11 +945,11 @@ to_add_original_backup.py.
 #
 # BUILD ORDER (highest impact first, marked *** above):
 #   1. Marginal vs effective tax + paycheck waterfall (Unit 1)        S
-#   2. Minimum payment trap + APR vs savings rate (Unit 5)            S
+#   2. [DONE] Minimum payment trap + APR vs savings rate (Unit 5)     S
 #   3. Replay history: outcomes by holding period (Unit 9)            M
-#      (its engine powers Units 4, 10, 11, 12, 13)
-#   4. Start early: 18 vs 28 (Unit 4, built on #3)                    S
-#   5. College debt vs earnings by major (Unit 7)                     M
+#      (engine DONE: edu_finance.replay_history; unit_09 notebook DONE)
+#   4. [DONE] Start early: 18 vs 28 (Unit 4)                          S
+#   5. [DONE] College debt vs earnings by major (Unit 7)              M
 
 
 # =============================================================================

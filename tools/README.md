@@ -14,6 +14,8 @@ python3 tools/build_unit02.py Topics/unit_02_where_does_the_money_go.ipynb
   default slider values, so a notebook can be run headless to check it:
 
 ```bash
-PYTHONPATH=tools/test_stubs jupyter nbconvert --to notebook --execute \
+PYTHONPATH="$PWD/tools/test_stubs" jupyter nbconvert --to notebook --execute \
     Topics/unit_02_where_does_the_money_go.ipynb --output-dir /tmp/check
 ```
+
+- `refresh_scorecard.py`: rebuilds the College Scorecard files used by Unit 7. Run it once a year.

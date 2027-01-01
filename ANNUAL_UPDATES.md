@@ -135,6 +135,18 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `fdic_no_insured_loss` | FDIC's quoted record | Confirm the quote is still on the FDIC page |
 | `deposit_insurance_limit` | \$250,000 | Only if Congress changes it |
 | `sipc_limit` | \$500,000 incl. \$250,000 cash | Only if SIPC's limits change |
+| `fico_weights` | 35 / 30 / 15 / 10 / 10% | Rarely changes; check the myFICO page |
+| `free_weekly_credit_reports` | Weekly, permanent | Only if the FTC page changes |
+| `payday_loan_example` | \$15 per \$100, 14 days (CFPB) | Only if the CFPB changes its example |
+| `maine_payday_minimum_charge` | \$25 on \$250 or more (9-A M.R.S. §2-401) | Check the statute link each year |
+| `bnpl_multiple_loans_share` | 63% / 33% (January 2025 report) | The CFPB publishes a newer study |
+| `credit_report_years` | 7 / 7 / 10 years | Rarely changes |
+| `student_loans` | 6.52% for 2026-27; limits \$5,500 / 6,500 / 7,500, \$31,000 total | **Every year:** the new rate is announced in May or June |
+| `student_loan_repayment` | Tiered Standard plan and RAP | If the rules change. The RAP formula is in `edu_finance.rap_payment` |
+| `fafsa` | 2027-28 form | **Every October**, when the next form opens |
+| `maine_free_college` | Tuition-free community college | **Every year:** check the MCCS page |
+| `college_scorecard` | Graduating years and dollar year of the college data | Whenever you run `tools/refresh_scorecard.py`. Copy the years from the "Cohort Map" tabs of the Scorecard data dictionary |
+| `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
 
@@ -148,7 +160,10 @@ for s in ["CPIAUCNS", "CUUR0000SEEB", "CPIMEDSL", "CPIUFDSL", "CUSR0000SETA01",
           "CUSR0000SEHA", "CUUR0000SEEE01", "AHETPI",              # Unit 0
           "CE16OV", "LNS12027714", "LNU02048984",                   # Unit 1B
           "TERMCBCCINTNS",                                          # Unit 2
-          "SAVNRNJ", "SNDR", "NDR12MCD", "TB3MS"]:                  # Unit 3
+          "SAVNRNJ", "SNDR", "NDR12MCD", "TB3MS",                   # Unit 3
+          "TERMCBAUTO48NS", "MORTGAGE30US",                         # Unit 4 (Units 4 and 5 also use TERMCBCCINTNS)
+          "LEU0252916700Q", "LEU0252917300Q", "LEU0254929400Q", "LEU0252919100Q", "CUSR0000SETA02",   # Unit 7
+          "CBBTCUSD"]:                                              # Unit 9 (also uses TB3MS, CPIAUCNS)
     edu_data.fred(s, refresh=True)
 
 # Unit 2: household spending (all groups and categories) and Zillow rents
@@ -163,6 +178,10 @@ edu_data.fdic_bank_failures(refresh=True)
 
 The household spending survey comes out each September, so a January refresh picks up the year before last (for example, 2025 data in January 2027). Unit 2 automatically uses the newest year.
 
+**College costs, debt, and pay (Unit 7):** run `python tools/refresh_scorecard.py` (about a 100 MB download). It rebuilds the three `scorecard_*.csv` files. Then update `college_scorecard` in `course_facts.json`.
+
+**Stock and bond history (Units 4 and 9)** is not downloaded automatically. `Datasets/shiller_stock_data.csv` was saved by hand from [Robert Shiller's data page](http://www.econ.yale.edu/~shiller/data.htm) and currently ends in November 2024. To update it, export the data sheet to CSV with the same column names, then run `python tests/test_edu_finance.py`: `edu_data.stock_history()` stops with an error if months are missing. Afterward, reread the text that describes results in words: "Reading the chart" in Unit 4 Part 3, and the notes after each chart in Unit 9.
+
 Then check:
 - **A year with missing months.** `annual_average()` fills only a **single** missing month and drops years with bigger gaps, so the notebooks fall back to the last complete year. The notebooks automatically mention any filled month (currently October 2025, which BLS skipped because of the government shutdown).
 - **FRED series IDs still exist.** BLS occasionally renames or discontinues series. If a download fails, `edu_data.fred` keeps using the old saved copy, so check that the newest date in each file actually moved forward.
@@ -176,10 +195,10 @@ These are written into law with an end date, or are known to change. When one ha
 | Item | What happens | Affects |
 |---|---|---|
 | "No tax on tips" / "no tax on overtime" deductions | Scheduled to **end after 2028** (automatic: the note disappears after `last_year`) | Unit 1A teacher note |
-| Car loan interest deduction (new US-assembled cars) | Scheduled to end after 2028 | Unit 7 (outline) |
+| Car loan interest deduction (new US-assembled cars) | Scheduled to end after 2028 | Unit 7 Part 5 mentions it |
 | SALT deduction cap | $40,000 in 2025, rising 1%/yr, **back to $10,000 in 2030** | Unit 11 honors (outline) |
 | 1099-NEC threshold | Indexed for inflation from 2027 | Unit 1B (reads the tax file) |
-| Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 (outline) |
+| Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 Part 4, `edu_finance.rap_payment` |
 | ACA enhanced premium subsidies | Status for 2026 was unclear; check before teaching marketplace costs | Unit 8 (outline) |
 | Social Security trust fund | Trustees Report (usually spring) updates the projected depletion year (currently ~2033–34) | Unit 12 (outline) |
 | New Hampshire | Would need a model change only if NH adds an income tax | Units 1A, 1B |

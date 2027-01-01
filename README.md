@@ -15,6 +15,10 @@ The tax examples use **Maine**, with New Hampshire as a state with no income tax
 | 1B. Working for yourself | `Topics/unit_01b_working_for_yourself.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_01b_working_for_yourself.ipynb) |
 | 2. Where does the money go? (budgeting) | `Topics/unit_02_where_does_the_money_go.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_02_where_does_the_money_go.ipynb) |
 | 3. Is your savings keeping up? (banking and saving) | `Topics/unit_03_is_your_savings_keeping_up.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_03_is_your_savings_keeping_up.ipynb) |
+| 4. Is it worth starting early? (compounding and loans) | `Topics/unit_04_start_early.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_04_start_early.ipynb) |
+| 5. What does "just pay the minimum" cost? (credit cards and credit scores) | `Topics/unit_05_minimum_payment_trap.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_05_minimum_payment_trap.ipynb) |
+| 7. Is it worth the price? (college and cars) | `Topics/unit_07_college_and_cars.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_07_college_and_cars.ipynb) |
+| 9. Is investing just gambling? (risk and reward) | `Topics/unit_09_replay_history.ipynb` | [Colab](https://colab.research.google.com/github/Davidfdaf/financial-literacy-course/blob/main/Topics/unit_09_replay_history.ipynb) |
 
 The full course plan is in `Topics/to_add.py`. Earlier notebooks (expense ratios, spending rules in
 retirement, deferring capital gains) are in `Topics/` and are planned as later or honors material.

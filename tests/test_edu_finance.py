@@ -92,6 +92,178 @@ def test_after_tax_yield_treasury_skips_state_tax():
     assert approx(f.yearly_fee_cost(30, 4), 120)
 
 
+def test_monthly_plan_lengths():
+    plan = f.monthly_plan(1, 2, 3, 50)
+    assert len(plan) == 72 and plan.sum() == 24 * 50
+    assert plan[11] == 0 and plan[12] == 50 and plan[35] == 50 and plan[36] == 0
+
+
+def test_grow_contributions_by_hand():
+    path = f.grow_contributions([100] + [0] * 23, 0.10)
+    assert approx(path[11], 110) and approx(path[23], 121)
+
+
+def test_replay_history_by_hand():
+    index = pd.Series([1.0, 2.0, 4.0, 2.0], index=pd.date_range("2000-01-01", periods=4, freq="MS"))
+    out = f.replay_history(index, [10, 10])
+    # start 1: 10 grows 4x, 10 grows 2x; start 2: 10 stays level, 10 halves
+    assert list(out.round(6)) == [60.0, 15.0]
+    assert list(f.replay_history(index, [10, 0]).round(6)) == [40.0, 10.0]
+    assert f.replay_history(index, [1] * 4).empty
+
+
+def test_replay_history_matches_steady_growth():
+    g = 1.07 ** (1 / 12)
+    index = pd.Series([g ** m for m in range(300)], index=pd.date_range("1990-01-01", periods=300, freq="MS"))
+    plan = f.monthly_plan(2, 5, 10, 50)
+    out = f.replay_history(index, plan)
+    expected = f.grow_contributions(plan, 0.07)[-1]
+    assert len(out) == 300 - len(plan) and ((out - expected).abs() < 0.01).all()
+
+
+def test_loan_by_hand():
+    # Standard textbook loan: $100,000, 6%, 30 years -> $599.55 a month
+    assert approx(f.loan_payment(100_000, 0.06, 360), 599.55)
+    assert approx(f.loan_payment(1200, 0, 12), 100)
+    s = f.loan_schedule(100_000, 0.06, 360)
+    assert len(s) == 360 and approx(s["interest"].iloc[0], 500) and approx(s["balance"].iloc[-1], 0)
+    assert approx(s["principal"].sum(), 100_000) and approx(s["payment"].iloc[-1], 599.55)
+
+
+def test_extra_payments_end_loan_early():
+    base, extra = f.loan_schedule(20_000, 0.07, 60), f.loan_schedule(20_000, 0.07, 60, extra=100)
+    assert len(extra) < len(base) and extra["interest"].sum() < base["interest"].sum()
+    assert approx(extra["principal"].sum(), 20_000)
+
+
+def test_stock_history_is_complete():
+    import edu_data
+    s = edu_data.stock_history()
+    assert s.index.is_unique and s.index.is_monotonic_increasing and (s > 0).all()
+    assert s.loc["1929-09-01"] > 4 * s.loc["1932-06-01"]     # the 1929 crash lands in the right months
+
+
+def test_minimum_payment_by_hand():
+    assert approx(f.minimum_payment(3000, 0.24), 90)      # 1% = 30, plus interest 60
+    assert approx(f.minimum_payment(500, 0.24), 25)       # 5 + 10 is under the $25 floor
+    assert approx(f.minimum_payment(10, 0.24), 10.20)     # never more than you owe
+
+
+def test_card_payoff_by_hand():
+    two = f.card_payoff(100, 0.12, payment=60)
+    assert len(two) == 2 and approx(two["balance"].iloc[0], 41) and approx(two["payment"].iloc[1], 41.41)
+    assert two.attrs["paid_off"]
+    low = f.card_payoff(3000, 0.24)
+    fixed = f.card_payoff(3000, 0.24, payment=90)         # the first minimum, kept up every month
+    assert low.attrs["paid_off"] and approx(low["payment"].iloc[0], 90)
+    assert len(fixed) < len(low) and fixed["interest"].sum() < low["interest"].sum()
+    for t in (low, fixed):                                # everything paid is balance plus interest
+        assert approx(t["payment"].sum(), 3000 + t["interest"].sum())
+
+
+def test_card_payment_below_interest_never_pays_off():
+    assert not f.card_payoff(3000, 0.24, payment=60).attrs["paid_off"]
+    assert f.card_payoff(3000, 0.24, payment=61).attrs["paid_off"]
+
+
+def test_fee_as_apr_matches_published_figures():
+    assert approx(f.fee_as_apr(15, 100, 14), 3.91)        # CFPB: 391%
+    assert approx(f.fee_as_apr(25, 250, 14), 2.60714, 1e-4)  # Maine study: 260.714%
+
+
+def _monthly(values):
+    return pd.Series([float(v) for v in values], index=pd.date_range("2000-01-01", periods=len(values), freq="MS"))
+
+
+def test_mix_index_by_hand():
+    stocks, bonds = _monthly([100, 120, 60]), _monthly([10, 10, 11])
+    assert list(f.mix_index(stocks, bonds, 1).round(6)) == [1.0, 1.2, 0.6]
+    assert list(f.mix_index(stocks, bonds, 0.5).round(6)) == [1.0, 1.1, 0.88]   # +10%, then -25% + 5%
+
+
+def test_hold_outcomes_matches_replay_history():
+    index = _monthly([1.01 ** m * (1.2 if m % 7 else 1) for m in range(40)])
+    out = f.hold_outcomes(index, 2)
+    assert len(out) == 16 and ((out - f.replay_history(index, [1] + [0] * 23)).abs() < 1e-9).all()
+
+
+def test_crashes_by_hand():
+    c = f.crashes(_monthly([100, 50, 80, 110, 105, 120, 60]), drop=0.3)
+    assert len(c) == 2 and approx(c["fall"].iloc[0], 0.5) and approx(c["fall"].iloc[1], 0.5)
+    assert c["bottom"].iloc[0] == pd.Timestamp("2000-02-01") and c["recovered"].iloc[0] == pd.Timestamp("2000-04-01")
+    assert pd.isna(c["recovered"].iloc[1])
+    assert f.crashes(_monthly([1, 2, 3])).empty
+
+
+def test_expected_profit_and_simulation():
+    assert approx(f.expected_profit(11, 0.5, 10), -0.5)          # bet $11 to win $10 on a coin flip
+    assert approx(f.expected_profit(11, 11 / 21, 10), 0, 1e-9)   # break-even chance
+    sim = f.simulate_bets(100, 11, 0.5, 10, people=20_000)
+    assert approx(sim.mean(), -50, 3)
+    assert (f.simulate_bets(10, 11, 0, 10) == -110).all()
+
+
+def test_bond_and_cash_history():
+    import edu_data
+    b, c = edu_data.bond_history(), edu_data.cash_history()
+    assert b.index.equals(edu_data.stock_history().index) and (b > 0).all()
+    assert c.index[0].year == 1934 and c.notna().all() and approx(c.iloc[0], 1)
+
+
+TIERS = [[25_000, 10], [50_000, 15], [100_000, 20], [None, 25]]
+
+
+def test_tiered_standard_plan():
+    assert [f.standard_plan_years(b, TIERS) for b in (24_999, 25_000, 50_000, 100_000)] == [10, 15, 20, 25]
+    # Education Department example: $30,000 at 6.5% over 15 years is about $261 a month
+    assert approx(f.loan_payment(30_000, 0.065, 180), 261, 1)
+
+
+def test_rap_payment_by_hand():
+    assert f.rap_payment(9_000) == 10 and f.rap_payment(10_000) == 10
+    assert approx(f.rap_payment(20_000), 200 / 12)           # 1% band includes $20,000
+    assert approx(f.rap_payment(40_000), 100)                # 3%
+    assert approx(f.rap_payment(40_001), 40_001 * 0.04 / 12)
+    assert approx(f.rap_payment(100_000), 750) and approx(f.rap_payment(120_000), 1000)
+    assert approx(f.rap_payment(40_000, dependents=1), 50) and f.rap_payment(40_000, dependents=3) == 10
+
+
+def test_rap_schedule_rules():
+    # $100 payment, $150 interest: unpaid interest is waived and the balance still falls by $50 a month
+    r = f.rap_schedule(30_000, 0.06, 40_000, raise_rate=0)
+    assert approx(r["balance"].iloc[0], 30_000 - 12 * 50) and approx(r["paid"].iloc[0], 1200)
+    assert len(r) == 30 and approx(r.attrs["forgiven"], r["balance"].iloc[-1])
+    # A high income pays it off, and pays at least the principal back
+    fast = f.rap_schedule(10_000, 0.06, 90_000, raise_rate=0)
+    assert fast.attrs["forgiven"] == 0 and fast["paid"].sum() > 10_000
+
+
+def test_career_path_by_hand():
+    work = f.career_path(0, 0, 30_000, 50_000, horizon=6)
+    assert list(work) == [0, 30_000, 65_000, 105_000, 150_000, 200_000, 250_000]
+    college = f.career_path(2, 10_000, 40_000, 60_000, horizon=3, school_pay=5_000)
+    assert list(college) == [0, -5_000, -10_000, 30_000]
+
+
+def test_car_cost_by_hand():
+    c = f.car_cost(10_000, 10_000, 0.07, 60, 1_000, 2, 0.10)
+    assert approx(c["Value lost"], 1_900) and c["Loan interest"] == 0 and approx(c["Total"], 3_900)
+    loan = f.car_cost(10_000, 0, 0.07, 36, 0, 5, 0)
+    assert approx(loan["Loan interest"], f.loan_schedule(10_000, 0.07, 36)["interest"].sum())
+
+
+def test_scorecard_tables():
+    import edu_data
+    schools, programs, majors = (edu_data.scorecard(t) for t in ("schools", "programs", "majors"))
+    assert {"ME", "NH"} == set(schools["state"]) and schools["school"].is_unique
+    assert (schools["net_price"] <= schools["sticker_price"]).all()
+    assert programs["earnings_5yr"].between(10_000, 400_000).all()
+    assert not majors.duplicated(["level", "cip"]).any()
+    # branch campuses repeat their college's numbers, so only one may be listed
+    unh = programs[programs["school"].str.startswith("University of New Hampshire")]
+    assert not unh.duplicated(["level", "cip"]).any()
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

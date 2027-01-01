@@ -61,5 +61,127 @@
     "url": "https://www.sipc.org/for-investors/what-sipc-protects",
     "note": "Protects customers if a brokerage firm fails; does not protect against investments losing value.",
     "status": "verified against the SIPC page, December 2026"
+  },
+  "fico_weights": {
+    "value": {
+      "Payment history": 0.35,
+      "Amounts owed": 0.3,
+      "Length of credit history": 0.15,
+      "New credit": 0.1,
+      "Credit mix": 0.1
+    },
+    "source": "myFICO, What's in your credit score?",
+    "url": "https://www.myfico.com/credit-education/whats-in-your-credit-score",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "free_weekly_credit_reports": {
+    "source": "FTC: You now have permanent access to free weekly credit reports",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2023/10/you-now-have-permanent-access-free-weekly-credit-reports",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "payday_loan_example": {
+    "fee": 15,
+    "borrowed": 100,
+    "days": 14,
+    "source": "CFPB, What is a payday loan?",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payday-loan-en-1567/",
+    "note": "CFPB's typical two-week payday loan; almost 400% APR",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "maine_payday_minimum_charge": {
+    "fee": 25,
+    "borrowed": 250,
+    "source": "Maine Revised Statutes, Title 9-A, \u00a72-401(7)",
+    "url": "https://legislature.maine.gov/statutes/9-A/title9-Asec2-401.html",
+    "note": "Most a lender may charge as a minimum charge when $250 or more is borrowed. The state's 2022 study lists 260.714% APR for $250 over 14 days.",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "bnpl_multiple_loans_share": {
+    "value": 0.63,
+    "lenders_value": 0.33,
+    "source": "CFPB, Consumer Use of Buy Now, Pay Later and Other Unsecured Debt (January 2025)",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_BNPL_Report_2025_01.pdf",
+    "note": "Share of BNPL borrowers with several loans at the same time at some point in the year; lenders_value is the share who used more than one BNPL lender.",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "credit_report_years": {
+    "late_payment": 7,
+    "chapter_13": 7,
+    "chapter_7": 10,
+    "source": "CFPB, How to rebuild your credit",
+    "url": "https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/how-to-rebuild-your-credit/",
+    "status": "verified by web search of the source, December 2026"
+  },
+  "maine_sports_betting_age": {
+    "value": 21,
+    "source": "Maine Revised Statutes, Title 8, \u00a71213",
+    "url": "https://legislature.maine.gov/statutes/8/title8sec1213.html",
+    "status": "confirm the age against the statute text before teaching"
+  },
+  "student_loans": {
+    "school_year": "2026-27",
+    "undergrad_rate": 0.0652,
+    "annual_limits": {
+      "First year": 5500,
+      "Second year": 6500,
+      "Third year and later": 7500
+    },
+    "total_limit": 31000,
+    "note": "Limits for dependent undergraduates, subsidized and unsubsidized combined. Rate applies to loans first paid out July 1, 2026 to June 30, 2027.",
+    "source": "Federal Student Aid, interest rates",
+    "url": "https://studentaid.gov/understand-aid/types/loans/interest-rates",
+    "limits_source": "2026-27 FSA Handbook, Volume 8, Chapter 4",
+    "limits_url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "student_loan_repayment": {
+    "standard_tiers": [
+      [
+        25000,
+        10
+      ],
+      [
+        50000,
+        15
+      ],
+      [
+        100000,
+        20
+      ],
+      [
+        null,
+        25
+      ]
+    ],
+    "standard_source": "Federal Student Aid, What Is the Tiered Standard Plan?",
+    "standard_url": "https://cri.studentaid.gov/content/tieredstandard",
+    "rap_source": "Congressional Research Service, The Repayment Assistance Plan (RAP)",
+    "rap_url": "https://www.congress.gov/crs-product/IF13075",
+    "note": "For borrowers with a loan first paid out on or after July 1, 2026. The RAP formula is in edu_finance.rap_payment.",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "fafsa": {
+    "school_year": "2027-28",
+    "source": "U.S. Department of Education, The 2027-28 FAFSA Form Is Here",
+    "url": "https://www.ed.gov/about/homeroom-blog/2027-28-fafsar-form-here-earlier-start-students-and-families",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "maine_free_college": {
+    "first_class": 2024,
+    "source": "Maine Community College System, Free College",
+    "url": "https://www.mccs.me.edu/free-college/",
+    "note": "Class of 2026 and later: 100% of tuition after federal and state grants, for Maine residents of at least a year. Not fees, books, or living costs.",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "college_scorecard": {
+    "graduates": "2014-15 and 2015-16",
+    "measured": "2020 and 2021",
+    "dollar_year": 2022,
+    "debt_graduates": "2018-19 and 2019-20",
+    "cost_year": "2021-22",
+    "source": "U.S. Department of Education, College Scorecard (October-November 2026 files)",
+    "url": "https://collegescorecard.ed.gov/data/",
+    "note": "Years from the Scorecard data dictionary's cohort maps. Update with tools/refresh_scorecard.py.",
+    "status": "read from the data dictionary, January 2027"
   }
 }

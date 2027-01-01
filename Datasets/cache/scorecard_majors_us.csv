@@ -1,0 +1,246 @@
+level,cip,major,schools,graduates,earnings_1yr,earnings_5yr,earnings_5yr_low,earnings_5yr_high,debt
+Associate degree,0183,Veterinary/Animal Health Technologies/Technicians,99,5801,38472.0,42908.0,36149.0,50457.0,16375.0
+Associate degree,0901,Communication and Media Studies,56,1837,30638.0,48226.0,38431.0,60600.0,12000.0
+Associate degree,1002,Audiovisual Communications Technologies/Technicians,30,1322,30117.0,37670.0,33871.0,45236.0,20000.0
+Associate degree,1101,"Computer and Information Sciences, General",126,6618,46766.0,60564.0,42866.0,74321.0,16478.0
+Associate degree,1102,Computer Programming,64,1897,49036.0,64081.0,48921.0,82734.0,12000.0
+Associate degree,1107,Computer Science,23,1098,41083.0,74254.0,44687.0,91547.0,10500.0
+Associate degree,1108,Computer Software and Media Applications,33,1217,30878.0,42244.0,35859.0,64723.0,11656.0
+Associate degree,1109,Computer Systems Networking and Telecommunications,75,2755,50027.0,59326.0,47639.0,70169.0,15389.0
+Associate degree,1110,Computer/Information Technology Administration and Management,95,4071,47429.0,60648.0,47446.0,72583.0,21000.0
+Associate degree,1203,Funeral Service and Mortuary Science,30,1327,43391.0,53103.0,46081.0,62182.0,17547.0
+Associate degree,1205,Culinary Arts and Related Services,116,7857,36733.0,41327.0,32132.0,45693.0,14000.0
+Associate degree,1301,"Education, General",32,1409,26058.0,43741.0,37720.0,46602.0,9500.0
+Associate degree,1312,"Teacher Education and Professional Development, Specific Levels and Methods",174,8561,31110.0,38868.0,30386.0,49902.0,12000.0
+Associate degree,1401,"Engineering, General",70,2248,69746.0,76876.0,66034.0,85876.0,10137.0
+Associate degree,1503,Electrical/Electronic Engineering Technologies/Technicians,62,1937,62185.0,72663.0,55628.0,94354.0,12000.0
+Associate degree,1504,Electromechanical Technologies/Technicians,64,2886,62100.0,79433.0,63833.0,92034.0,13084.0
+Associate degree,1506,Industrial Production Technologies/Technicians,50,2522,71143.0,75529.0,58072.0,93539.0,12691.0
+Associate degree,1513,Drafting/Design Engineering Technologies/Technicians,52,1392,50983.0,60772.0,51273.0,71106.0,12000.0
+Associate degree,1907,"Human Development, Family Studies, and Related Services",110,3358,30242.0,36017.0,26886.0,41723.0,24960.0
+Associate degree,2203,Legal Support Services,100,3612,42459.0,47416.0,38818.0,57745.0,22150.0
+Associate degree,2401,"Liberal Arts and Sciences, General Studies and Humanities",926,230497,33884.0,47556.0,38580.0,53304.0,9750.0
+Associate degree,2601,"Biology, General",49,2127,34880.0,50436.0,40291.0,61115.0,6427.0
+Associate degree,3001,Biological and Physical Sciences,91,8648,32524.0,54219.0,47253.0,66848.0,8500.0
+Associate degree,3099,"Multi/Interdisciplinary Studies, Other",47,2301,41590.0,51931.0,37192.0,71257.0,11013.0
+Associate degree,3105,"Sports, Kinesiology, and Physical Education/Fitness",36,1283,34663.0,44202.0,32627.0,54032.0,12948.0
+Associate degree,4001,"Physical Sciences, General",21,1350,34315.0,51329.0,46468.0,67813.0,8382.0
+Associate degree,4103,Physical Science Technologies/Technicians,18,1061,63523.0,96677.0,54100.0,119717.0,11570.0
+Associate degree,4201,"Psychology, General",107,4671,30362.0,42084.0,34463.0,50855.0,12000.0
+Associate degree,4301,Criminal Justice and Corrections,421,24210,38421.0,49264.0,39796.0,61398.0,15833.0
+Associate degree,4302,Fire Protection,31,1130,86739.0,82454.0,55909.0,93895.0,10027.0
+Associate degree,4400,"Human Services, General",61,3790,35716.0,42171.0,34891.0,51152.0,20872.0
+Associate degree,4407,Social Work,36,1311,31297.0,43256.0,36102.0,49760.0,14250.0
+Associate degree,4501,"Social Sciences, General",40,3539,34403.0,45604.0,40480.0,55074.0,10500.0
+Associate degree,4511,Sociology,36,1023,35738.0,46050.0,40382.0,54602.0,
+Associate degree,4603,Electrical and Power Transmission Installers,55,2134,54199.0,70895.0,52293.0,132341.0,12000.0
+Associate degree,4701,Electrical/Electronics Maintenance and Repair Technologies/Technicians,29,1178,58556.0,67037.0,45472.0,93776.0,12000.0
+Associate degree,4702,"Heating, Air Conditioning, Ventilation and Refrigeration Maintenance Technology/Technician (HAC, HACR, HVAC, HVACR)",36,1211,48967.0,58944.0,48816.0,75050.0,12000.0
+Associate degree,4706,Vehicle Maintenance and Repair Technologies/Technicians,196,14048,48352.0,62512.0,46568.0,75006.0,14253.0
+Associate degree,4805,Precision Metal Working,97,3523,50559.0,57409.0,46728.0,70157.0,12000.0
+Associate degree,5004,Design and Applied Arts,107,5296,34309.0,43171.0,32418.0,50294.0,12000.0
+Associate degree,5100,"Health Services/Allied Health/Health Sciences, General",47,3278,38593.0,52444.0,42899.0,71249.0,13650.0
+Associate degree,5106,Dental Support Services and Allied Professions,215,8447,63673.0,63080.0,46335.0,76227.0,18500.0
+Associate degree,5107,Health and Medical Administrative Services,250,22648,33606.0,37499.0,32482.0,52899.0,18822.0
+Associate degree,5108,Allied Health and Medical Assisting Services,430,28886,39552.0,43080.0,34819.0,57798.0,19790.0
+Associate degree,5109,"Allied Health Diagnostic, Intervention, and Treatment Professions",539,31077,61296.0,65438.0,53186.0,82407.0,19243.0
+Associate degree,5110,Clinical/Medical Laboratory Science/Research and Allied Professions,63,1676,54574.0,59274.0,48668.0,75041.0,17997.0
+Associate degree,5111,Health/Medical Preparatory Programs,34,1956,34552.0,52497.0,40142.0,91132.0,9971.0
+Associate degree,5115,Mental and Social Health Services and Allied Professions,77,3000,36797.0,41940.0,34361.0,54115.0,16500.0
+Associate degree,5138,"Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing",902,87224,74534.0,81592.0,69816.0,102248.0,17065.0
+Associate degree,5139,"Practical Nursing, Vocational Nursing and Nursing Assistants",21,1518,54755.0,61754.0,21380.0,102404.0,19872.0
+Associate degree,5201,"Business/Commerce, General",156,11758,42444.0,54480.0,41170.0,64861.0,13591.0
+Associate degree,5202,"Business Administration, Management and Operations",534,42000,41669.0,52365.0,38418.0,62518.0,17893.0
+Associate degree,5203,Accounting and Related Services,200,8763,40650.0,49750.0,39023.0,59433.0,16500.0
+Associate degree,5204,Business Operations Support and Assistant Services,79,2537,34182.0,38362.0,30705.0,45215.0,16482.0
+Associate degree,5209,Hospitality Administration/Management,35,1229,35051.0,43603.0,35936.0,49599.0,11000.0
+Associate degree,5219,"Specialized Sales, Merchandising and  Marketing Operations",13,1386,35824.0,60467.0,34129.0,63441.0,11000.0
+Bachelor's degree,0100,"Agriculture, General",42,2010,44432.0,57022.0,43078.0,66442.0,19097.0
+Bachelor's degree,0101,Agricultural Business and Management,70,4847,55207.0,71484.0,55540.0,81970.0,15333.0
+Bachelor's degree,0109,Animal Sciences,76,6639,38582.0,57777.0,44822.0,61642.0,19500.0
+Bachelor's degree,0110,Food Science and Technology,27,1146,54906.0,74423.0,65606.0,85072.0,18240.0
+Bachelor's degree,0111,Plant Sciences,46,1878,46797.0,60787.0,48183.0,73474.0,19333.0
+Bachelor's degree,0301,Natural Resources Conservation and Research,243,12451,41037.0,59388.0,49619.0,73299.0,19288.0
+Bachelor's degree,0302,Environmental/Natural Resources Management and Policy,29,1239,43255.0,57184.0,49995.0,72444.0,19500.0
+Bachelor's degree,0305,Forestry,33,1229,46446.0,61542.0,56156.0,75468.0,19122.0
+Bachelor's degree,0306,Wildlife and Wildlands Science and Management,37,1571,33653.0,50551.0,44074.0,57502.0,20500.0
+Bachelor's degree,0402,Architecture,74,4212,52835.0,70789.0,64184.0,81460.0,22000.0
+Bachelor's degree,0501,Area Studies,69,2514,41604.0,68777.0,50496.0,80845.0,16500.0
+Bachelor's degree,0502,"Ethnic, Cultural Minority, Gender, and Group Studies",100,3975,39589.0,56594.0,45403.0,64161.0,16250.0
+Bachelor's degree,0901,Communication and Media Studies,606,59888,43132.0,61048.0,45108.0,74347.0,19500.0
+Bachelor's degree,0904,Journalism,174,13397,42208.0,60164.0,46615.0,72158.0,19500.0
+Bachelor's degree,0907,"Radio, Television, and Digital Communication",133,10811,37464.0,54986.0,39193.0,70488.0,19500.0
+Bachelor's degree,0909,"Public Relations, Advertising, and Applied Communication",173,16160,48302.0,69245.0,52399.0,80733.0,19916.0
+Bachelor's degree,0999,"Communication, Journalism, and Related Programs, Other",22,1090,38911.0,59727.0,49009.0,72960.0,23000.0
+Bachelor's degree,1002,Audiovisual Communications Technologies/Technicians,21,1475,32288.0,47556.0,39173.0,60418.0,36279.0
+Bachelor's degree,1003,Graphic Communications,54,2604,29895.0,46567.0,32529.0,68853.0,24000.0
+Bachelor's degree,1101,"Computer and Information Sciences, General",365,34535,69663.0,99060.0,67863.0,126272.0,19500.0
+Bachelor's degree,1102,Computer Programming,22,1489,68479.0,82608.0,50905.0,122243.0,21916.0
+Bachelor's degree,1104,Information Science/Studies,94,8633,67946.0,96049.0,61455.0,112022.0,19000.0
+Bachelor's degree,1105,Computer Systems Analysis,13,1452,61471.0,77838.0,78434.0,120520.0,42724.0
+Bachelor's degree,1107,Computer Science,300,22442,82465.0,119818.0,80561.0,156646.0,18800.0
+Bachelor's degree,1108,Computer Software and Media Applications,47,2880,40536.0,62259.0,45232.0,104767.0,22366.0
+Bachelor's degree,1109,Computer Systems Networking and Telecommunications,22,1755,65000.0,78370.0,42186.0,103512.0,22304.0
+Bachelor's degree,1110,Computer/Information Technology Administration and Management,69,5063,65497.0,88675.0,70247.0,113011.0,25000.0
+Bachelor's degree,1205,Culinary Arts and Related Services,13,1279,45406.0,49323.0,38468.0,51610.0,27000.0
+Bachelor's degree,1301,"Education, General",72,5534,43747.0,51190.0,41872.0,64884.0,23916.0
+Bachelor's degree,1310,Special Education and Teaching,175,8570,47484.0,52169.0,43925.0,62157.0,23315.0
+Bachelor's degree,1312,"Teacher Education and Professional Development, Specific Levels and Methods",666,48537,44258.0,48426.0,41656.0,57454.0,21466.0
+Bachelor's degree,1313,"Teacher Education and Professional Development, Specific Subject Areas",343,21032,44955.0,54445.0,44692.0,63137.0,20948.0
+Bachelor's degree,1399,"Education, Other",23,1493,41427.0,53583.0,40137.0,57034.0,20875.0
+Bachelor's degree,1401,"Engineering, General",52,2729,73828.0,95262.0,85132.0,119742.0,24720.0
+Bachelor's degree,1402,"Aerospace, Aeronautical, and Astronautical/Space Engineering",57,3597,79517.0,101725.0,91906.0,113103.0,22000.0
+Bachelor's degree,1403,Agricultural Engineering,23,1008,71101.0,90304.0,80338.0,99101.0,21500.0
+Bachelor's degree,1405,Biomedical/Medical Engineering,109,5196,73080.0,100258.0,84530.0,119568.0,20500.0
+Bachelor's degree,1407,Chemical Engineering,150,9922,81076.0,102944.0,93372.0,115916.0,21500.0
+Bachelor's degree,1408,Civil Engineering,216,14883,73312.0,90652.0,81306.0,101018.0,20500.0
+Bachelor's degree,1409,Computer Engineering,159,8444,85528.0,117799.0,95813.0,151623.0,20500.0
+Bachelor's degree,1410,"Electrical, Electronics, and Communications Engineering",242,15518,82304.0,106374.0,94794.0,120233.0,20489.0
+Bachelor's degree,1414,Environmental/Environmental Health Engineering,41,1219,68133.0,84809.0,77620.0,98525.0,21966.0
+Bachelor's degree,1419,Mechanical Engineering,294,33988,76410.0,97308.0,88913.0,109729.0,20500.0
+Bachelor's degree,1425,Petroleum Engineering,20,1674,96207.0,116694.0,101401.0,139567.0,17738.0
+Bachelor's degree,1435,Industrial Engineering,77,4139,79739.0,105216.0,88824.0,121386.0,20071.0
+Bachelor's degree,1500,"Engineering Technologies/Technicians, General",31,1784,67295.0,84256.0,71779.0,91966.0,20490.0
+Bachelor's degree,1503,Electrical/Electronic Engineering Technologies/Technicians,38,1686,74174.0,92362.0,70299.0,101666.0,20553.0
+Bachelor's degree,1506,Industrial Production Technologies/Technicians,54,2485,70583.0,82606.0,68508.0,98108.0,21247.0
+Bachelor's degree,1507,Quality Control and Safety Technologies/Technicians,19,1900,73452.0,90429.0,74125.0,98064.0,25000.0
+Bachelor's degree,1508,Mechanical Engineering Related Technologies/Technicians,57,2988,70885.0,85797.0,77030.0,96212.0,21500.0
+Bachelor's degree,1510,Construction Engineering Technology/Technician,34,2193,78529.0,104011.0,82754.0,111544.0,20750.0
+Bachelor's degree,1515,Engineering-Related Fields,31,1509,73673.0,96473.0,79105.0,117622.0,22475.0
+Bachelor's degree,1601,"Linguistic, Comparative, and Related Language Studies and Services",99,3599,32879.0,56160.0,43756.0,71821.0,17583.0
+Bachelor's degree,1609,"Romance Languages, Literatures, and Linguistics",227,8388,39746.0,60493.0,49486.0,74260.0,19037.0
+Bachelor's degree,1901,"Family and Consumer Sciences/Human Sciences, General",46,3808,38145.0,53457.0,41119.0,58414.0,20000.0
+Bachelor's degree,1904,Family and Consumer Economics and Related Studies,16,1442,41245.0,54107.0,42704.0,78486.0,19500.0
+Bachelor's degree,1905,"Foods, Nutrition, and Related Services",40,4068,41866.0,57451.0,51273.0,68847.0,20500.0
+Bachelor's degree,1907,"Human Development, Family Studies, and Related Services",140,15046,38947.0,51827.0,40882.0,62027.0,20282.0
+Bachelor's degree,1909,Apparel and Textiles,49,2818,45155.0,63299.0,46373.0,70817.0,20755.0
+Bachelor's degree,2200,Non-Professional Legal Studies,32,1871,43920.0,65626.0,51799.0,81104.0,20000.0
+Bachelor's degree,2203,Legal Support Services,28,1107,42476.0,53807.0,45966.0,65049.0,25000.0
+Bachelor's degree,2301,"English Language and Literature, General",552,30636,36426.0,52241.0,41951.0,63701.0,19334.0
+Bachelor's degree,2313,Rhetoric and Composition/Writing Studies,121,6999,39020.0,55119.0,39306.0,65368.0,20919.0
+Bachelor's degree,2401,"Liberal Arts and Sciences, General Studies and Humanities",441,47267,43319.0,56010.0,43377.0,67726.0,20410.0
+Bachelor's degree,2601,"Biology, General",887,64063,36941.0,65606.0,52000.0,78228.0,19953.0
+Bachelor's degree,2602,"Biochemistry, Biophysics and Molecular Biology",123,5417,44020.0,72234.0,62153.0,86712.0,19500.0
+Bachelor's degree,2604,Cell/Cellular Biology and Anatomical Sciences,32,1889,41648.0,74590.0,62779.0,92561.0,17500.0
+Bachelor's degree,2605,Microbiological Sciences and Immunology,58,2128,42956.0,70530.0,57887.0,81367.0,18981.0
+Bachelor's degree,2607,Zoology/Animal Biology,42,2090,33404.0,48474.0,42682.0,58847.0,20500.0
+Bachelor's degree,2609,"Physiology, Pathology and Related Sciences",56,4724,34833.0,68794.0,53668.0,79383.0,19500.0
+Bachelor's degree,2613,"Ecology, Evolution, Systematics, and Population Biology",58,2471,34226.0,52983.0,44901.0,63027.0,19500.0
+Bachelor's degree,2615,Neurobiology and Neurosciences,76,3524,36387.0,70181.0,59928.0,83544.0,19500.0
+Bachelor's degree,2699,"Biological and Biomedical Sciences, Other",13,1121,37312.0,74150.0,50872.0,97326.0,25000.0
+Bachelor's degree,2701,Mathematics,296,11627,54122.0,75862.0,58556.0,104172.0,18300.0
+Bachelor's degree,2703,Applied Mathematics,38,1685,66306.0,99039.0,74622.0,143863.0,17250.0
+Bachelor's degree,2705,Statistics,40,1502,70272.0,100650.0,77372.0,134224.0,15904.0
+Bachelor's degree,3000,"Multi-/Interdisciplinary Studies, General",52,4307,43341.0,53119.0,44523.0,65603.0,18952.0
+Bachelor's degree,3001,Biological and Physical Sciences,26,1577,40202.0,65414.0,49863.0,81183.0,21972.0
+Bachelor's degree,3017,Behavioral Sciences,16,3607,45736.0,49748.0,46621.0,64153.0,31249.0
+Bachelor's degree,3019,Nutrition Sciences,50,2639,36414.0,63937.0,54603.0,74089.0,19630.0
+Bachelor's degree,3020,International/Globalization Studies,82,4467,43900.0,65489.0,51528.0,77274.0,17125.0
+Bachelor's degree,3025,Cognitive Science,16,1048,46650.0,85575.0,63138.0,149390.0,13799.0
+Bachelor's degree,3099,"Multi/Interdisciplinary Studies, Other",172,24780,49689.0,56576.0,45776.0,77979.0,19500.0
+Bachelor's degree,3101,"Parks, Recreation, and Leisure Studies",52,2767,39586.0,57987.0,42434.0,62844.0,18750.0
+Bachelor's degree,3103,"Parks, Recreation, and Leisure Facilities Management",53,3559,40251.0,54558.0,43968.0,59961.0,20000.0
+Bachelor's degree,3105,"Sports, Kinesiology, and Physical Education/Fitness",604,50258,37878.0,59908.0,47620.0,68931.0,20860.0
+Bachelor's degree,3801,Philosophy,94,2816,38395.0,64587.0,47137.0,81121.0,17750.0
+Bachelor's degree,3802,Religion/Religious Studies,44,3315,34012.0,48482.0,21208.0,63391.0,28374.0
+Bachelor's degree,3902,Bible/Biblical Studies,36,2056,41287.0,47123.0,40414.0,54626.0,23059.0
+Bachelor's degree,3907,Pastoral Counseling and Specialized Ministries,29,1052,36127.0,43093.0,38074.0,52997.0,25000.0
+Bachelor's degree,4005,Chemistry,238,7766,48259.0,71680.0,60952.0,82416.0,19140.0
+Bachelor's degree,4006,Geological and Earth Sciences/Geosciences,139,4435,46293.0,64569.0,54142.0,78274.0,20378.0
+Bachelor's degree,4008,Physics,91,2448,54341.0,84408.0,68569.0,101865.0,18767.0
+Bachelor's degree,4201,"Psychology, General",995,107507,37298.0,54626.0,43939.0,64399.0,19833.0
+Bachelor's degree,4227,Research and Experimental Psychology,68,7212,37015.0,61485.0,49503.0,78471.0,16447.0
+Bachelor's degree,4228,"Clinical, Counseling and Applied Psychology",58,3449,42317.0,54387.0,40001.0,68545.0,25000.0
+Bachelor's degree,4301,Criminal Justice and Corrections,594,66362,43039.0,58618.0,46928.0,69671.0,21500.0
+Bachelor's degree,4303,Homeland Security,29,1775,65237.0,74972.0,58321.0,87733.0,22000.0
+Bachelor's degree,4304,Security Science and Technology,35,1935,46138.0,61217.0,49404.0,79839.0,24798.0
+Bachelor's degree,4400,"Human Services, General",79,7776,43618.0,50301.0,41315.0,59524.0,25000.0
+Bachelor's degree,4402,Community Organization and Advocacy,20,2230,48581.0,54309.0,47584.0,64124.0,35500.0
+Bachelor's degree,4404,Public Administration,51,2881,50714.0,65826.0,57369.0,85718.0,16304.0
+Bachelor's degree,4405,Public Policy Analysis,27,1205,52170.0,80196.0,63639.0,114734.0,18750.0
+Bachelor's degree,4407,Social Work,419,27460,41515.0,54131.0,44651.0,62818.0,21500.0
+Bachelor's degree,4501,"Social Sciences, General",79,6154,43546.0,58102.0,43998.0,66955.0,19500.0
+Bachelor's degree,4502,Anthropology,181,6652,34545.0,51275.0,41873.0,60368.0,19500.0
+Bachelor's degree,4504,Criminology,99,9489,42101.0,60461.0,48434.0,67397.0,20500.0
+Bachelor's degree,4506,Economics,346,26602,60045.0,89069.0,69970.0,124706.0,18065.0
+Bachelor's degree,4507,Geography and Cartography,114,3805,45352.0,63414.0,52098.0,73512.0,19424.0
+Bachelor's degree,4509,International Relations and National Security Studies,106,6793,46947.0,72946.0,57056.0,90384.0,19500.0
+Bachelor's degree,4510,Political Science and Government,536,33897,43788.0,70444.0,53634.0,86580.0,19212.0
+Bachelor's degree,4511,Sociology,476,30714,40677.0,57097.0,44846.0,68862.0,18625.0
+Bachelor's degree,4599,"Social Sciences, Other",32,1531,43588.0,66362.0,44128.0,83345.0,18375.0
+Bachelor's degree,4901,Air Transportation,48,4235,57417.0,99318.0,72545.0,105268.0,20500.0
+Bachelor's degree,5001,"Visual and Performing Arts, General",57,2484,31484.0,45445.0,34739.0,56685.0,21500.0
+Bachelor's degree,5003,Dance,56,1565,28531.0,43162.0,36138.0,53970.0,23749.0
+Bachelor's degree,5004,Design and Applied Arts,271,19339,38905.0,57451.0,41349.0,74069.0,23833.0
+Bachelor's degree,5005,Drama/Theatre Arts and Stagecraft,235,10239,30136.0,44567.0,35152.0,51027.0,22151.0
+Bachelor's degree,5006,Film/Video and Photographic Arts,137,10209,30830.0,48419.0,37622.0,59206.0,21500.0
+Bachelor's degree,5007,Fine and Studio Arts,409,22362,31133.0,45410.0,34497.0,54847.0,21000.0
+Bachelor's degree,5009,Music,254,10409,33026.0,44448.0,34326.0,57175.0,23322.0
+Bachelor's degree,5010,"Arts, Entertainment, and Media Management",37,2857,37189.0,52813.0,41855.0,68331.0,20500.0
+Bachelor's degree,5100,"Health Services/Allied Health/Health Sciences, General",132,12972,39350.0,65018.0,51240.0,81985.0,18500.0
+Bachelor's degree,5102,Communication Disorders Sciences and Services,214,12014,32967.0,61543.0,52854.0,73017.0,19500.0
+Bachelor's degree,5106,Dental Support Services and Allied Professions,68,3090,70256.0,69338.0,57591.0,82578.0,20000.0
+Bachelor's degree,5107,Health and Medical Administrative Services,222,20634,51349.0,59789.0,49348.0,80273.0,25000.0
+Bachelor's degree,5109,"Allied Health Diagnostic, Intervention, and Treatment Professions",230,11276,71623.0,75429.0,52002.0,102644.0,22375.0
+Bachelor's degree,5110,Clinical/Medical Laboratory Science/Research and Allied Professions,95,3744,69265.0,78486.0,66689.0,98393.0,20750.0
+Bachelor's degree,5111,Health/Medical Preparatory Programs,41,2939,36870.0,66494.0,55737.0,84958.0,20750.0
+Bachelor's degree,5115,Mental and Social Health Services and Allied Professions,42,3153,40244.0,55054.0,46712.0,66759.0,27000.0
+Bachelor's degree,5120,"Pharmacy, Pharmaceutical Sciences, and Administration",24,2233,51592.0,131106.0,76010.0,138272.0,25000.0
+Bachelor's degree,5122,Public Health,172,14435,42925.0,63230.0,48460.0,79544.0,20000.0
+Bachelor's degree,5123,Rehabilitation and Therapeutic Professions,69,3913,38571.0,56749.0,45470.0,77465.0,23375.0
+Bachelor's degree,5131,Dietetics and Clinical Nutrition Services,73,3509,38924.0,59394.0,51578.0,65101.0,22460.0
+Bachelor's degree,5138,"Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing",854,168961,82706.0,91224.0,74559.0,108335.0,20825.0
+Bachelor's degree,5199,"Health Professions and Related Clinical Sciences, Other",64,5237,41033.0,67607.0,54980.0,88811.0,23226.0
+Bachelor's degree,5201,"Business/Commerce, General",205,25672,55121.0,69484.0,55917.0,92805.0,20580.0
+Bachelor's degree,5202,"Business Administration, Management and Operations",1115,177731,55060.0,70580.0,52912.0,87528.0,20608.0
+Bachelor's degree,5203,Accounting and Related Services,722,60743,60466.0,80064.0,61834.0,103193.0,20500.0
+Bachelor's degree,5205,Business/Corporate Communications,14,1097,51187.0,73605.0,59832.0,80713.0,19500.0
+Bachelor's degree,5206,Business/Managerial Economics,79,4687,57385.0,86694.0,66054.0,104915.0,19095.0
+Bachelor's degree,5207,Entrepreneurial and Small Business Operations,61,2256,44035.0,68377.0,37520.0,96886.0,21500.0
+Bachelor's degree,5208,Finance and Financial Management Services,411,40352,62209.0,89190.0,67382.0,112782.0,19500.0
+Bachelor's degree,5209,Hospitality Administration/Management,142,11707,46497.0,60194.0,47781.0,73472.0,19000.0
+Bachelor's degree,5210,Human Resources Management and Services,174,12876,55866.0,72210.0,57483.0,87021.0,22244.0
+Bachelor's degree,5211,International Business,106,4000,55351.0,78917.0,63187.0,105882.0,20212.0
+Bachelor's degree,5212,Management Information Systems and Services,142,8668,65469.0,89746.0,62023.0,111608.0,19500.0
+Bachelor's degree,5213,Management Sciences and Quantitative Methods,90,6427,66366.0,91921.0,66294.0,119767.0,19500.0
+Bachelor's degree,5214,Marketing,476,44050,53006.0,74293.0,57156.0,91437.0,20000.0
+Bachelor's degree,5217,Insurance,21,1258,69528.0,97318.0,69010.0,107516.0,18846.0
+Bachelor's degree,5218,"General Sales, Merchandising and Related Marketing Operations",29,2112,59443.0,81609.0,57012.0,100835.0,19043.0
+Bachelor's degree,5219,"Specialized Sales, Merchandising and  Marketing Operations",42,3573,48517.0,61596.0,45640.0,77173.0,23625.0
+Bachelor's degree,5220,Construction Management,48,2171,74920.0,100149.0,85262.0,113464.0,19625.0
+Bachelor's degree,5299,"Business, Management, Marketing, and Related Support Services, Other",39,3139,53815.0,76079.0,50583.0,97525.0,17152.0
+Bachelor's degree,5401,History,456,19991,38229.0,55010.0,44926.0,68386.0,19532.0
+Certificate,0183,Veterinary/Animal Health Technologies/Technicians,24,2816,30529.0,38114.0,28508.0,43169.0,6964.0
+Certificate,1002,Audiovisual Communications Technologies/Technicians,15,1897,31781.0,36369.0,24165.0,42484.0,9500.0
+Certificate,1101,"Computer and Information Sciences, General",28,1090,48647.0,61889.0,41541.0,76777.0,11500.0
+Certificate,1109,Computer Systems Networking and Telecommunications,26,3329,39803.0,53869.0,38408.0,70106.0,9500.0
+Certificate,1110,Computer/Information Technology Administration and Management,39,1692,51253.0,57726.0,37591.0,82106.0,9500.0
+Certificate,1204,Cosmetology and Related Personal Grooming Services,884,96525,23844.0,27993.0,18855.0,34557.0,7307.0
+Certificate,1205,Culinary Arts and Related Services,71,5480,25798.0,31844.0,18945.0,43369.0,15567.0
+Certificate,1312,"Teacher Education and Professional Development, Specific Levels and Methods",44,1557,44276.0,34809.0,25359.0,50624.0,10646.0
+Certificate,1504,Electromechanical Technologies/Technicians,16,1195,47757.0,65321.0,60200.0,99926.0,12125.0
+Certificate,1505,Environmental Control Technologies/Technicians,39,5652,40709.0,45977.0,27666.0,66588.0,9500.0
+Certificate,1907,"Human Development, Family Studies, and Related Services",58,1744,31021.0,33687.0,24898.0,41458.0,12144.0
+Certificate,2203,Legal Support Services,31,1033,46871.0,58382.0,42884.0,75564.0,9412.0
+Certificate,2401,"Liberal Arts and Sciences, General Studies and Humanities",98,12384,35427.0,48171.0,38962.0,61395.0,12000.0
+Certificate,4301,Criminal Justice and Corrections,152,7514,60173.0,61026.0,44729.0,82713.0,9500.0
+Certificate,4302,Fire Protection,46,1406,52616.0,65324.0,53986.0,79388.0,3808.0
+Certificate,4603,Electrical and Power Transmission Installers,122,8681,42734.0,57250.0,38885.0,96410.0,9500.0
+Certificate,4701,Electrical/Electronics Maintenance and Repair Technologies/Technicians,33,2671,40716.0,48019.0,24103.0,76376.0,9500.0
+Certificate,4702,"Heating, Air Conditioning, Ventilation and Refrigeration Maintenance Technology/Technician (HAC, HACR, HVAC, HVACR)",161,10951,42960.0,51214.0,39671.0,63672.0,9500.0
+Certificate,4703,Heavy/Industrial Equipment Maintenance Technologies/Technicians,46,2171,52302.0,60293.0,47877.0,80262.0,9500.0
+Certificate,4706,Vehicle Maintenance and Repair Technologies/Technicians,267,34284,44133.0,53956.0,39833.0,70232.0,12691.0
+Certificate,4805,Precision Metal Working,311,22523,40580.0,49997.0,41852.0,61102.0,9499.0
+Certificate,4902,Ground Transportation,73,9584,50066.0,54651.0,38807.0,64406.0,6365.0
+Certificate,5106,Dental Support Services and Allied Professions,203,17682,30240.0,35451.0,30901.0,46095.0,9500.0
+Certificate,5107,Health and Medical Administrative Services,304,26925,33227.0,36219.0,30102.0,47365.0,12291.0
+Certificate,5108,Allied Health and Medical Assisting Services,407,66397,32034.0,35052.0,29780.0,43897.0,9500.0
+Certificate,5109,"Allied Health Diagnostic, Intervention, and Treatment Professions",270,14212,52147.0,60316.0,42913.0,84455.0,12475.0
+Certificate,5110,Clinical/Medical Laboratory Science/Research and Allied Professions,82,3590,34386.0,39419.0,30575.0,52470.0,7917.0
+Certificate,5115,Mental and Social Health Services and Allied Professions,38,1887,39359.0,44888.0,35970.0,69526.0,12424.0
+Certificate,5135,Somatic Bodywork and Related Therapeutic Services,152,10634,29618.0,31010.0,22400.0,35249.0,8444.0
+Certificate,5138,"Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing",49,2810,73593.0,80206.0,63810.0,101698.0,16526.0
+Certificate,5139,"Practical Nursing, Vocational Nursing and Nursing Assistants",690,49786,50319.0,58579.0,43460.0,72760.0,14960.0
+Certificate,5202,"Business Administration, Management and Operations",93,5689,45351.0,50260.0,38024.0,73458.0,10633.0
+Certificate,5203,Accounting and Related Services,63,2861,37274.0,45547.0,35645.0,58927.0,11000.0
+Certificate,5204,Business Operations Support and Assistant Services,74,3336,30440.0,32742.0,25983.0,44282.0,9500.0
