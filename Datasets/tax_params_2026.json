@@ -38,14 +38,32 @@
     "status": {
       "brackets_single": "verified (thresholds consistent across IRS release, Tax Foundation, NerdWallet; 35% bracket starts above $256,225)",
       "standard_deduction_single": "verified",
-      "dependent_standard_deduction_min": "verify (2025 value; confirm 2026 in Rev. Proc. 2025-32 sec. 4)",
-      "dependent_standard_deduction_earned_addon": "verify"
+      "dependent_standard_deduction_min": "verified (Rev. Proc. 2025-32)",
+      "dependent_standard_deduction_earned_addon": "verified (Rev. Proc. 2025-32)",
+      "capital_gains_single": "verified (Rev. Proc. 2025-32 sec. 4.03). Long-term gains and qualified dividends; thresholds are TAXABLE income.",
+      "kiddie_tax_unearned_threshold": "verified (twice the $1,350 amount in Rev. Proc. 2025-32 sec. 4.02)"
     },
     "sources": [
       "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
       "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
-      "https://taxfoundation.org/data/all/federal/2026-tax-brackets/"
-    ]
+      "https://taxfoundation.org/data/all/federal/2026-tax-brackets/",
+      "https://www.irs.gov/taxtopics/tc409"
+    ],
+    "capital_gains_single": [
+      [
+        0,
+        0.0
+      ],
+      [
+        49450,
+        0.15
+      ],
+      [
+        545500,
+        0.2
+      ]
+    ],
+    "kiddie_tax_unearned_threshold": 2700
   },
   "fica": {
     "social_security_rate_employee": 0.062,

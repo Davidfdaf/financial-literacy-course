@@ -70,8 +70,12 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `brackets_single` thresholds | 12,400 / 50,400 / 105,700 / 201,775 / 256,225 / 640,600 | Indexed | IRS Rev. Proc. |
 | Bracket rates | 10/12/22/24/32/35/37% | Fixed by law (permanent since 2025) | IRS Rev. Proc. |
 | `standard_deduction_single` | 16,100 | Indexed | IRS Rev. Proc. |
-| `dependent_standard_deduction_min` | 1,350 (verify) | Indexed | IRS Rev. Proc. |
-| `dependent_standard_deduction_earned_addon` | 450 (verify) | Indexed | IRS Rev. Proc. |
+| `dependent_standard_deduction_min` | 1,350 | Indexed | IRS Rev. Proc. |
+| `dependent_standard_deduction_earned_addon` | 450 | Indexed | IRS Rev. Proc. |
+| `capital_gains_single` thresholds | 49,450 / 545,500 (0 / 15 / 20%) | Indexed | IRS Rev. Proc. |
+| `kiddie_tax_unearned_threshold` | 2,700 (twice the dependent minimum) | Indexed | IRS Rev. Proc. |
+
+**2027 federal figures, ready to use** ([Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf), read January 2027): brackets 12,800 / 52,025 / 109,125 / 208,325 / 264,550 / 661,375; standard deduction 16,600; dependent minimum 1,400 and add-on 500; capital gains 51,050 / 563,200; kiddie tax 2,800. Still needed for a 2027 file: the Social Security wage base, Maine's figures, estimated tax dates, and the 1099-NEC threshold.
 
 ### Social Security and Medicare (`fica`)
 | Field | 2026 value | Changes | Source |
@@ -150,6 +154,12 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `active_funds_lag` | 79% over 1 year, 89% over 5 (2025) | **Every March,** when S&P publishes the year-end SPIVA report. Confirm the 5-year figure against Report 1a |
 | `stocks_vs_tbills`, `frequent_traders` | Published studies | No updates needed |
 | `sec_fee_bulletin` | Link only | If the link breaks |
+| `account_limits` | 2027: IRA \$7,500, 401(k) \$25,500, HSA \$4,500 / \$9,000, Roth phase-out \$158,000-173,000 | **Every year:** the HSA limit comes out in May, the others in November |
+| `savers_match` | 2027: 50% of \$2,000; income \$20,500 to \$35,500 (single) | **Every year:** income limits are indexed after 2027 |
+| `trump_accounts` | \$5,000 a year; \$1,000 for births 2025-28 | **Every year:** the limit is indexed after 2027 |
+| `child_tax_credit` | \$2,300 (2027) | **Every year** |
+| `education_credit`, `roth_ira_rules` | \$2,500, 40% refundable; \$10,000 first home, 5 years, age 59½ | Only if the law changes |
+| `itemized_share` | 30.6% (2017), 9.5% (2022) | When newer IRS data is out |
 | `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
@@ -202,7 +212,7 @@ These are written into law with an end date, or are known to change. When one ha
 |---|---|---|
 | "No tax on tips" / "no tax on overtime" deductions | Scheduled to **end after 2028** (automatic: the note disappears after `last_year`) | Unit 1A teacher note |
 | Car loan interest deduction (new US-assembled cars) | Scheduled to end after 2028 | Unit 7 Part 5 mentions it |
-| SALT deduction cap | $40,000 in 2025, rising 1%/yr, **back to $10,000 in 2030** | Unit 11 honors (outline) |
+| SALT deduction cap | $40,000 in 2025, rising 1%/yr, **back to $10,000 in 2030** | Not in the Unit 11 notebook (outline only) |
 | 1099-NEC threshold | Indexed for inflation from 2027 | Unit 1B (reads the tax file) |
 | Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 Part 4, `edu_finance.rap_payment` |
 | ACA enhanced premium subsidies | Status for 2026 was unclear; check before teaching marketplace costs | Unit 8 (outline) |
@@ -223,9 +233,6 @@ These are written into law with an end date, or are known to change. When one ha
 
 `Topics/to_add.py` mentions 2026 figures for future notebooks, marked `[verify]`. When you build each unit, **add the figures to `tax_params_<year>.json` (or `course_facts.json`) and have the notebook read them**, then add a row to this file:
 
-- 401k limit ($24,500 for 2026; $25,500 for 2027), IRA limit ($7,500), HSA ($4,400 self-only)
-- Trump Accounts ($5,000/yr contribution, $1,000 seed for births 2025–28)
-- 529-to-Roth rollover ($35,000 lifetime)
-- Child tax credit ($2,200)
+- 529-to-Roth rollover ($35,000 lifetime). Unit 11 mentions the rollover without this number, because it wasn't confirmed
 - I bond limit ($10,000/yr electronic)
 - FDIC ($250,000) and SIPC ($500,000 including $250,000 cash) coverage. These rarely change.

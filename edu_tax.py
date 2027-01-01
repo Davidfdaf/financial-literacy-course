@@ -71,6 +71,8 @@ class TaxParams:
     form_1099_k_transactions: int
     temporary_deductions: dict
     references: dict
+    capital_gains: tuple = ()
+    kiddie_threshold: float = 0.0
 
 
 @lru_cache(maxsize=None)
@@ -116,6 +118,8 @@ def load_tax_params(year: int | None = None) -> TaxParams:
         form_1099_k_transactions=se["form_1099_k_transactions"],
         temporary_deductions=raw.get("temporary_deductions", {}),
         references=raw.get("references", {}),
+        capital_gains=tuple(tuple(b) for b in fed.get("capital_gains_single", ())),
+        kiddie_threshold=fed.get("kiddie_tax_unearned_threshold", 0.0),
     )
 
 
@@ -255,6 +259,31 @@ def interest_tax_rates(w2_wages: float = 0.0, state: str = "ME", dependent: bool
     state_rate = (state_income_tax(r["agi"] + step, state, p, dependent, earned)
                   - state_income_tax(r["agi"], state, p, dependent, earned)) / step
     return {"federal": federal, "state": state_rate}
+
+
+def tax_on_sale(wages: float, gain: float, long_term: bool = True, p: TaxParams | None = None) -> float:
+    """Extra FEDERAL tax a single filer owes for selling investments at a gain.
+
+    Short-term gains (held one year or less) are taxed like wages. Long-term
+    gains sit on top of other income and use the 0/15/20% rates. Any standard
+    deduction not used by wages covers part of the gain. Leaves out state tax,
+    the kiddie tax, and the 3.8% tax on investment income at high incomes.
+    """
+    p = p or load_tax_params()
+    ordinary = max(0.0, wages - p.standard_deduction)
+    total = max(0.0, wages + max(0.0, gain) - p.standard_deduction)
+    rates = p.capital_gains if long_term else p.brackets
+    return bracket_tax(total, rates) - bracket_tax(ordinary, rates)
+
+
+def deduction_and_credit_value(wages: float, amount: float = 1000.0, p: TaxParams | None = None) -> dict:
+    """Federal income tax saved by a deduction and by a nonrefundable credit of
+    the same size, for a single filer taking the standard deduction."""
+    p = p or load_tax_params()
+    taxable = max(0.0, wages - p.standard_deduction)
+    tax = bracket_tax(taxable, p.brackets)
+    return {"tax": tax, "deduction": tax - bracket_tax(max(0.0, taxable - amount), p.brackets),
+            "credit": min(amount, tax)}
 
 
 def marginal_rate(step: float = 100.0, income: str = "w2_wages", **kwargs) -> float:

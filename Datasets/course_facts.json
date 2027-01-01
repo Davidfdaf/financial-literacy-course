@@ -24,7 +24,7 @@
   },
   "maine_security_deposit_max_months": {
     "value": 2,
-    "source": "Maine Revised Statutes, Title 14, \u00a76032",
+    "source": "Maine Revised Statutes, Title 14, §6032",
     "url": "https://legislature.maine.gov/statutes/14/title14sec6032.html",
     "status": "verified against the statute text, December 2026"
   },
@@ -91,7 +91,7 @@
   "maine_payday_minimum_charge": {
     "fee": 25,
     "borrowed": 250,
-    "source": "Maine Revised Statutes, Title 9-A, \u00a72-401(7)",
+    "source": "Maine Revised Statutes, Title 9-A, §2-401(7)",
     "url": "https://legislature.maine.gov/statutes/9-A/title9-Asec2-401.html",
     "note": "Most a lender may charge as a minimum charge when $250 or more is borrowed. The state's 2022 study lists 260.714% APR for $250 over 14 days.",
     "status": "verified by web search of the source, December 2026"
@@ -114,7 +114,7 @@
   },
   "maine_sports_betting_age": {
     "value": 21,
-    "source": "Maine Revised Statutes, Title 8, \u00a71213",
+    "source": "Maine Revised Statutes, Title 8, §1213",
     "url": "https://legislature.maine.gov/statutes/8/title8sec1213.html",
     "status": "confirm the age against the statute text before teaching"
   },
@@ -223,6 +223,75 @@
   "sec_fee_bulletin": {
     "source": "SEC, How Fees and Expenses Affect Your Investment Portfolio",
     "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "account_limits": {
+    "year": 2027,
+    "ira": 7500,
+    "workplace": 25500,
+    "hsa_self_only": 4500,
+    "hsa_family": 9000,
+    "roth_phaseout_single": [
+      158000,
+      173000
+    ],
+    "source": "IRS, 2027 retirement plan limits",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "hsa_source": "IRS, Rev. Proc. 2026-24",
+    "hsa_url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "savers_match": {
+    "year": 2027,
+    "rate": 0.5,
+    "max_contribution": 2000,
+    "max_match": 1000,
+    "full_match_income_single": 20500,
+    "no_match_income_single": 35500,
+    "source": "IRS, Saver's Match",
+    "url": "https://www.irs.gov/credits-deductions/savers-match",
+    "status": "verified by web search of the source, January 2027; not open to full-time students or anyone claimed as a dependent"
+  },
+  "roth_ira_rules": {
+    "first_home_lifetime": 10000,
+    "age": 59.5,
+    "years": 5,
+    "source": "IRS, Publication 590-B",
+    "url": "https://www.irs.gov/publications/p590b",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "trump_accounts": {
+    "seed": 1000,
+    "seed_birth_years": [
+      2025,
+      2028
+    ],
+    "yearly_limit": 5000,
+    "source": "IRS, Trump Accounts",
+    "url": "https://www.irs.gov/trumpaccounts",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "education_credit": {
+    "maximum": 2500,
+    "refundable_share": 0.4,
+    "source": "IRS, Publication 970",
+    "url": "https://www.irs.gov/pub/irs-pdf/p970.pdf",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "child_tax_credit": {
+    "year": 2027,
+    "maximum": 2300,
+    "source": "IRS, Rev. Proc. 2026-35",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+    "status": "verified in the source document, January 2027"
+  },
+  "itemized_share": {
+    "before_year": 2017,
+    "before": 0.306,
+    "after_year": 2022,
+    "after": 0.095,
+    "source": "USAFacts, from IRS data",
+    "url": "https://usafacts.org/articles/trends-in-itemized-deductions-since-TCJA/",
     "status": "verified by web search of the source, January 2027"
   }
 }

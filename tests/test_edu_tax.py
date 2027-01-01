@@ -180,6 +180,26 @@ def test_interest_tax_rates_by_hand():
     assert edu_tax.interest_tax_rates(41_600, "NH", p=P)["state"] == 0
 
 
+def test_tax_on_sale():
+    p = edu_tax.load_tax_params(2026)
+    # long-term gain that stays inside the 0% bracket
+    assert edu_tax.tax_on_sale(40_000, 5_000, True, p) == 0
+    # unused standard deduction covers a short-term gain
+    assert edu_tax.tax_on_sale(0, 16_100, False, p) == 0
+    # $30,000 wages: taxable 13,900, so a short-term gain is taxed at 12%
+    assert abs(edu_tax.tax_on_sale(30_000, 1_000, False, p) - 120) < 1e-9
+    # long-term gain straddling the top of the 0% bracket (wages leave 1,000 of room)
+    assert abs(edu_tax.tax_on_sale(16_100 + 48_450, 3_000, True, p) - 0.15 * 2_000) < 1e-9
+
+
+def test_deduction_and_credit():
+    p = edu_tax.load_tax_params(2026)
+    r = edu_tax.deduction_and_credit_value(100_000, 1_000, p)
+    assert abs(r["deduction"] - 220) < 1e-9 and r["credit"] == 1_000
+    low = edu_tax.deduction_and_credit_value(20_000, 1_000, p)
+    assert abs(low["credit"] - 390) < 1e-9 and abs(low["deduction"] - 100) < 1e-9
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in globals().items() if n.startswith("test_")]
     for name, fn in tests:

@@ -475,3 +475,52 @@ def without_months(index: pd.Series, best: int = 0, worst: int = 0) -> float:
     change = index.pct_change().dropna()
     skip = change.nlargest(best).index.union(change.nsmallest(worst).index)
     return float((1 + change.drop(skip)).prod())
+
+
+def employer_match(salary: float, contribute: float, match_rate: float, match_up_to: float) -> dict:
+    """One year of a workplace plan. Rates are decimals: a "50% match on the
+    first 6% of pay" is ``match_rate=0.5, match_up_to=0.06``."""
+    return {"you": salary * contribute,
+            "employer": salary * min(contribute, match_up_to) * match_rate,
+            "most_available": salary * match_up_to * match_rate}
+
+
+def taxable_account(yearly: float, years: int, real_return: float = 0.06, inflation: float = 0.025,
+                    dividend_yield: float = 0.015, turnover: float = 0.0,
+                    dividend_tax: float = 0.15, gains_tax: float = 0.15, final_tax: float | None = None) -> float:
+    """After-tax value, in today's dollars, of an ordinary brokerage account.
+
+    ``yearly`` (today's dollars, rising with inflation) goes in at the start of
+    each year. Taxes apply to NOMINAL dividends and gains, as they do in real
+    life. ``turnover`` is the share of the account sold and rebought each year.
+    Cost basis is tracked as one average for the whole account, and everything
+    left is sold at the end and taxed at ``final_tax`` (default ``gains_tax``).
+    """
+    final_tax = gains_tax if final_tax is None else final_tax
+    price_growth = (1 + real_return) * (1 + inflation) - 1 - dividend_yield
+    balance = basis = 0.0
+    for year in range(years):
+        deposit = yearly * (1 + inflation) ** year
+        balance, basis = balance + deposit, basis + deposit
+        kept_dividends = balance * dividend_yield * (1 - dividend_tax)
+        balance = balance * (1 + price_growth) + kept_dividends
+        basis += kept_dividends
+        gain = turnover * (balance - basis)
+        balance -= gain * gains_tax
+        basis += gain * (1 - gains_tax)
+    return (balance - final_tax * (balance - basis)) / (1 + inflation) ** years
+
+
+def compare_accounts(pretax_yearly: float, years: int, tax_now: float, tax_later: float,
+                     real_return: float = 0.06, **taxable) -> dict:
+    """Spendable money, in today's dollars, from the same slice of pay in three accounts.
+
+    Traditional: no tax now, all withdrawals taxed at ``tax_later``. Roth and
+    taxable: taxed at ``tax_now`` first, so less goes in. ``taxable`` passes
+    extra settings to ``taxable_account``.
+    """
+    growth = sum((1 + real_return) ** n for n in range(1, years + 1))
+    after_tax = pretax_yearly * (1 - tax_now)
+    return {"Roth": after_tax * growth,
+            "Traditional": pretax_yearly * growth * (1 - tax_later),
+            "Taxable": taxable_account(after_tax, years, real_return, **taxable)}

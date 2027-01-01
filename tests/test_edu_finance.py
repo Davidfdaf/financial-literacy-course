@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import edu_finance  # noqa: E402
 import edu_finance as f  # noqa: E402
 
 
@@ -299,6 +300,36 @@ def test_without_months_by_hand():
     index = _monthly([100, 200, 100, 110])                                        # +100%, -50%, +10%
     assert approx(f.without_months(index), 1.1) and approx(f.without_months(index, best=1), 0.55)
     assert approx(f.without_months(index, worst=1), 2.2) and approx(f.without_months(index, 1, 1), 1.1)
+
+
+def test_employer_match_stops_at_the_cap():
+    m = edu_finance.employer_match(50_000, 0.03, 0.5, 0.06)
+    assert abs(m["you"] - 1500) < 1e-9 and abs(m["employer"] - 750) < 1e-9 and abs(m["most_available"] - 1500) < 1e-9
+    assert abs(edu_finance.employer_match(50_000, 0.10, 0.5, 0.06)["employer"] - 1500) < 1e-9
+
+
+def test_roth_equals_traditional_when_tax_rates_match():
+    a = edu_finance.compare_accounts(3000, 40, 0.22, 0.22)
+    assert abs(a["Roth"] - a["Traditional"]) < 1e-6
+    low_now = edu_finance.compare_accounts(3000, 40, 0.12, 0.22)
+    assert low_now["Roth"] > low_now["Traditional"]
+
+
+def test_taxable_account_known_answers():
+    f = edu_finance.taxable_account
+    # no taxes at all: same as a Roth, whatever the turnover
+    a = edu_finance.compare_accounts(1000, 30, 0.1, 0.1, dividend_tax=0, gains_tax=0, turnover=0.5)
+    assert abs(a["Roth"] - a["Taxable"]) < 1e-6
+    # one deposit held one year: 10% gain taxed once at 15%
+    assert abs(f(1000, 1, 0.10, 0, 0, 0) - 1085) < 1e-9
+    assert abs(f(1000, 1, 0.10, 0, 0, 1.0) - 1085) < 1e-9
+    # selling everything yearly: growth shrinks to 8.5% a year
+    assert abs(f(1000, 2, 0.10, 0, 0, 1.0) - (1000 * 1.085 ** 2 + 1000 * 1.085)) < 1e-6
+    # two years of holding: tax only on the total gain at the end
+    assert abs(f(1000, 2, 0.10, 0, 0, 0) - (2310 - 0.15 * 310)) < 1e-9
+    # inflation is taxed: no real growth, still a loss
+    assert f(1000, 10, 0.0, 0.03, 0, 0) < 10_000
+    assert f(1000, 30, turnover=0.2) < f(1000, 30, turnover=0.0)
 
 
 if __name__ == "__main__":

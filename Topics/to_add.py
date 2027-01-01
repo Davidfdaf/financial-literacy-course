@@ -809,16 +809,18 @@ to_add_original_backup.py.
 # MISCONCEPTION CHECK: "A Roth IRA is an investment." (It's an account.)
 #
 # DATA NOTEBOOKS
-#   [TODO] (M) Roth vs Traditional vs taxable after 40 years - show the
+#   *** [DONE] unit_11_accounts_and_taxes.ipynb  (sliders)
+#   [DONE] (M) Roth vs Traditional vs taxable after 40 years - show the
 #       equivalence result when tax rates are equal, then vary them. Widgets:
 #       tax rate now and in retirement, dividend yield, turnover
-#   [TODO] (S) Employer match as an instant 50-100% return
-#   [TODO] (S) Custodial Roth: $2k a year from 15 to 18, value at 65 across
+#   [DONE] (S) Employer match as an instant 50-100% return
+#   [DONE] (S) Custodial Roth: $2k a year from 15 to 18, value at 65 across
 #       historical paths (reuses the Unit 9 engine)
-#   [TODO] (S) $1,000 deduction vs $1,000 credit by bracket
-#   [TODO] (S) Share of filers taking the standard deduction before and after
+#   [DONE] (S) $1,000 deduction vs $1,000 credit by bracket
+#   [DONE, as text] (S) Share of filers taking the standard deduction before and after
 #       TCJA (about 70% -> about 90%) - IRS SOI Publication 1304, Table 1.2
-#   [FIX] (M) impact_of_defering_capital_gainz.ipynb
+#   [REPLACED by edu_finance.taxable_account and unit 11 "Go deeper"] (M)
+#       impact_of_defering_capital_gainz.ipynb (old file kept). Its problems:
 #       - Three models give different answers; replace with one lot-level (or
 #         average-cost) model
 #       - Off-by-one: range(1, periods) skips the final year's growth
