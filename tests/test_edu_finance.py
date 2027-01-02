@@ -395,6 +395,41 @@ def test_fraud_figures_add_up():
     assert sum(v[0] for v in d["contact"].values()) + 148_288 == 1_509_002    # 148,288 = "other"
 
 
+def test_crash_bill():
+    assert f.crash_bill(10_000, 5_000, 4_000)["you"] == 19_000
+    r = f.crash_bill(80_000, 30_000, 4_000, 50_000, 25_000, True, 500)
+    assert r["you"] == 30_000 + 5_000 + 500 and r["insurer"] + r["you"] == r["total"]
+    assert f.crash_bill(0, 0, 300, 50_000, 25_000, True, 500)["you"] == 300
+
+
+def test_health_plan_cost():
+    plan = dict(premium=1_000, deductible=2_000, coinsurance=0.2, out_of_pocket_max=5_000)
+    assert f.health_plan_cost(0, **plan) == 1_000
+    assert f.health_plan_cost(1_500, **plan) == 2_500
+    assert abs(f.health_plan_cost(7_000, **plan) - 4_000) < 1e-9
+    assert f.health_plan_cost(500_000, **plan) == 6_000
+
+
+def test_health_spending_groups():
+    g = f.health_spending_groups(147_071, 0.217, 0.497, 0.028)
+    assert abs(g["share"].sum() - 1) < 1e-9 and g["people"].sum() == 100
+    assert abs(g.loc["Highest 1", "average_bill"] - 147_071) < 1e-6
+    assert g["average_bill"].is_monotonic_increasing
+
+
+def test_annuity_payout():
+    # everyone lives exactly two payments: $1 buys 50 cents twice at a 0% rate
+    assert abs(f.annuity_payout(pd.Series({65: 10, 66: 10}), 65, 0.0) - 0.5) < 1e-9
+    assert abs(f.annuity_payout(pd.Series({65: 10, 66: 5}), 65, 0.0) - 1 / 1.5) < 1e-9
+
+
+def test_time_off_work():
+    assert edu_finance.time_off_work(4, 3_300, 3_000)[-1] == -10_200
+    assert edu_finance.time_off_work(4, 3_300, 3_000, 2_350, 1)[-1] == -3_150
+    # a policy that hasn't started paying yet changes nothing
+    assert edu_finance.time_off_work(3, 1_000, 500, 900, 3) == edu_finance.time_off_work(3, 1_000, 500)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

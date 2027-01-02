@@ -625,14 +625,14 @@ to_add_original_backup.py.
 #
 # MISCONCEPTION CHECK: "Insurance is a waste if I never file a claim."
 #
-# DATA NOTEBOOKS
-#   [TODO] (M) "Why insure?" - medical spending is highly concentrated (top 5%
+# DATA NOTEBOOKS (built: Topics/unit_08_insurance_and_turning_18.ipynb)
+#   [DONE] (M) "Why insure?" - medical spending is highly concentrated (top 5%
 #       of people account for about half of spending). Monte Carlo of
 #       out-of-pocket cost with and without a plan. Data: MEPS; KFF Employer
 #       Health Benefits Survey. Widget: deductible
-#   [TODO] (S) Car insurance costs and teen crash risk - CPI CUSR0000SETE;
+#   [DONE] (S) Car insurance costs and teen crash risk - BLS CUUR0000SETE (not on FRED);
 #       IIHS / FARS crash rates by age
-#   [TODO] (S) Term life premium vs mortality by age - SSA period life table
+#   [DONE] (S) Term life premium vs mortality by age - SSA period life table
 #
 # GO DEEPER (honors): annuities - insurance against outliving your money;
 #   annuity payout vs the 4% rule using the longevity distribution (M)

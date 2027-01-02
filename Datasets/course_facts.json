@@ -541,5 +541,140 @@
     "takedown_url": "https://takeitdown.ncmec.org",
     "ncmec_phone": "1-800-843-5678",
     "status": "verified by web search of the source, January 2027"
+  },
+  "auto_minimums": {
+    "ME": {
+      "injury_person": 50000,
+      "injury_crash": 100000,
+      "property": 25000,
+      "medical": 2000
+    },
+    "NH": {
+      "injury_person": 25000,
+      "injury_crash": 50000,
+      "property": 25000
+    },
+    "me_source": "Maine Bureau of Insurance",
+    "me_url": "https://www.maine.gov/pfr/insurance/consumers/auto-insurance/insurance-required-by-law",
+    "nh_source": "New Hampshire Insurance Department",
+    "nh_url": "https://mm.nh.gov/files/uploads/nhid/documents/nh-auto-guide.pdf",
+    "status": "verified by web search of the source, January 2027; NH doesn't require a policy, these are the smallest limits sold"
+  },
+  "auto_claims": {
+    "period": "April 2023 to March 2024",
+    "injury": 25118,
+    "property": 5844,
+    "collision": 7155,
+    "source": "Verisk, Personal Auto Insights",
+    "url": "https://core.verisk.com/-/media/Executive-Insights/Personal_Auto/2024_PA_Exec_Insights_1st_ed-20240926.pdf",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "teen_drivers": {
+    "fatal_crash_multiple": 3,
+    "added_premium": 3721,
+    "premium_year": 2026,
+    "source": "IIHS, Teenagers",
+    "url": "https://www.iihs.org/topics/teenagers",
+    "cost_source": "AutoGuide, from CarInsurance.com data",
+    "cost_url": "https://www.autoguide.com/auto/adding-a-teen-driver-is-insanely-expensive-44640646",
+    "status": "verified by web search of the source, January 2027; premium estimates vary widely by source"
+  },
+  "health_spending": {
+    "year": 2022,
+    "top1_mean": 147071,
+    "top1_share": 0.217,
+    "top5_share": 0.497,
+    "bottom50_share": 0.028,
+    "source": "AHRQ, MEPS Statistical Brief 560",
+    "url": "https://meps.ahrq.gov/data_files/publications/st560/stat560.pdf",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "job_health_plan": {
+    "year": 2026,
+    "total_premium": 9804,
+    "worker_premium": 1672,
+    "deductible": 1955,
+    "source": "KFF, 2026 Employer Health Benefits Survey",
+    "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "marketplace": {
+    "year": 2027,
+    "out_of_pocket_max": 12000,
+    "catastrophic_under": 30,
+    "parent_plan_until": 26,
+    "source": "KFF, 2027 open enrollment",
+    "url": "https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/",
+    "parent_url": "https://www.healthcare.gov/young-adults/children-under-26/",
+    "hsa_url": "https://www.healthcare.gov/hsa-options/",
+    "status": "verified by web search of the source, January 2027; the out-of-pocket limit came from news reports of the CMS notice, and the age-26 rule from general knowledge: confirm both"
+  },
+  "life_insurance": {
+    "year": 2026,
+    "coverage": 500000,
+    "term_25_low": 23,
+    "term_25_high": 29,
+    "term_40_low": 37,
+    "whole_40_low": 482,
+    "source": "MoneyGeek",
+    "url": "https://www.moneygeek.com/insurance/life/rates/20-year/",
+    "status": "verified by web search of the source, January 2027; healthy nonsmokers, 20-year term, estimates vary"
+  },
+  "renters_insurance": {
+    "yearly": 170,
+    "year": 2021,
+    "source": "Insurance Information Institute",
+    "url": "https://www.iii.org/fact-statistic/facts-statistics-renters-insurance",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "disability_chance": {
+    "chance": 0.24,
+    "year": 2026,
+    "source": "SSA, Actuarial Note 2026.6",
+    "url": "https://www.ssa.gov/oact/NOTES/ran6/an2026-6.pdf",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "selective_service": {
+    "automatic_from": "December 18, 2026",
+    "source": "Military.com",
+    "url": "https://www.military.com/automatic-draft-registration-takes-effect-dec-18-no-rule-in-place-and-4-million-men-still-unregistered",
+    "check_url": "https://www.sss.gov",
+    "status": "verified by web search of the source, January 2027; the agency had not published how it will work: recheck before teaching"
+  },
+  "car_insurance_prices": {
+    "start": "December 2019",
+    "end": "November 2026",
+    "insurance_start": 572.979,
+    "insurance_end": 858.676,
+    "all_prices_start": 256.974,
+    "all_prices_end": 336.04,
+    "source": "BLS, Consumer Price Index (CUUR0000SETE and CUUR0000SA0)",
+    "url": "https://www.bls.gov/cpi/",
+    "status": "verified: read from the BLS public data service, January 2027. FRED doesn't carry the car insurance series"
+  },
+  "job_benefits": {
+    "period": "March 2026",
+    "life": 0.59,
+    "short_term_disability": 0.44,
+    "long_term_disability": 0.37,
+    "who": "private-sector workers with access",
+    "source": "BLS, Employee Benefits in the United States",
+    "url": "https://www.bls.gov/news.release/archives/ebs2_09252026.htm",
+    "status": "read on the BLS page. Its PDF may show 41% for long-term disability, so the notebook only says 'fewer than half'"
+  },
+  "self_employed_cover": {
+    "me_leave_rate": 0.005,
+    "me_leave_rate_years": "2025 to 2027",
+    "me_leave_min_years": 3,
+    "me_leave_url": "https://www.maine.gov/paidleave/selfemployed/",
+    "me_comp_url": "https://legislature.maine.gov/statutes/39-A/title39-Asec102.html",
+    "nh_comp_url": "https://www.nh.gov/labor/faq/workers-comp.htm",
+    "nh_leave_url": "https://www.paidfamilymedicalleave.nh.gov/workers",
+    "disability_cost_low": 0.01,
+    "disability_cost_high": 0.03,
+    "disability_cost_source": "Policygenius",
+    "disability_cost_url": "https://www.policygenius.com/disability-insurance/how-much-does-long-term-disability-insurance-cost/",
+    "llc_url": "https://www.boardmanclark.com/publications/business-minute/llcs-may-not-protect-members-for-personal-acts",
+    "status": "Maine statutes read; maine.gov and nh.gov pages seen only in search results because they block automated tools. Open them before teaching"
   }
 }

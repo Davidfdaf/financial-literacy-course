@@ -667,3 +667,59 @@ def recruiting_levels(recruits: int, population: float) -> list:
     while levels[-1] <= population:
         levels.append(levels[-1] * recruits)
     return levels
+
+
+def crash_bill(injury: float, other_car: float, own_car: float, injury_limit: float = 0.0,
+               property_limit: float = 0.0, collision: bool = False, deductible: float = 500.0) -> dict:
+    """Who pays after a crash that is your fault and injures one other person.
+
+    Liability insurance pays others up to its limits. Collision pays for your
+    own car above the deductible. Everything else is on you."""
+    paid = min(injury, injury_limit) + min(other_car, property_limit)
+    if collision:
+        paid += max(0.0, own_car - deductible)
+    total = injury + other_car + own_car
+    return {"total": total, "insurer": paid, "you": total - paid}
+
+
+def health_plan_cost(bill: float, premium: float, deductible: float, coinsurance: float, out_of_pocket_max: float,
+                     employer_hsa: float = 0.0) -> float:
+    """What a year costs you: premium plus your share of covered bills, minus
+    any money the employer puts in your HSA. You pay everything up to the
+    deductible, then ``coinsurance`` of the rest, up to the yearly maximum."""
+    share = min(bill, deductible) + coinsurance * max(0.0, bill - deductible)
+    return premium + min(share, out_of_pocket_max) - employer_hsa
+
+
+def health_spending_groups(top1_mean: float, top1_share: float, top5_share: float, bottom50_share: float) -> pd.DataFrame:
+    """100 typical people sorted by yearly health spending, in four groups whose
+    averages match the published shares of total spending."""
+    average = 0.01 * top1_mean / top1_share
+    groups = [("Lowest 50", 50, bottom50_share), ("Next 45", 45, 1 - bottom50_share - top5_share),
+              ("Next 4", 4, top5_share - top1_share), ("Highest 1", 1, top1_share)]
+    return pd.DataFrame([{"group": g, "people": n, "average_bill": average * share / (n / 100), "share": share}
+                         for g, n, share in groups]).set_index("group")
+
+
+def annuity_payout(survivors: pd.Series, age: int, real_rate: float, fee: float = 0.0) -> float:
+    """Yearly income for life, per $1, starting right away at ``age``.
+
+    ``survivors`` counts how many people reach each age. Payments keep up with
+    inflation. ``fee`` is the share the insurer keeps."""
+    alive = survivors.loc[age:] / survivors.loc[age]
+    value = sum(a / (1 + real_rate) ** n for n, a in enumerate(alive))
+    return (1 - fee) / value
+
+
+def time_off_work(months: int, monthly_costs: float, savings: float,
+                  monthly_benefit: float = 0.0, waiting_months: int = 0) -> list:
+    """Savings left at the start and after each month with no earnings.
+
+    A disability policy pays ``monthly_benefit`` for each month after the
+    waiting period. A negative number is money the person would have to
+    borrow or find somewhere else.
+    """
+    left = [savings]
+    for month in range(1, months + 1):
+        left.append(left[-1] - monthly_costs + (monthly_benefit if month > waiting_months else 0))
+    return left

@@ -280,7 +280,7 @@ display(widgets.interactive_output(part3_compare, {**controls, "benefits_value":
 """)
 
 nb.md(r"""
-**Takeaway:** at the same pay, working for yourself means **more tax and no benefits**. That's why self-employed people need to **charge more** than an employee's hourly wage (see Go deeper). What you get in return: you set your own hours, prices and clients, and you keep the upside if business grows.
+**Takeaway:** at the same pay, working for yourself means **more tax and no benefits**. That's why self-employed people need to **charge more** than an employee's hourly wage (see Go deeper). What you get in return: you set your own hours, prices and clients, and you keep the upside if business grows. You also lose some protections a job gives you, like workers' compensation. Unit 8 covers those.
 """)
 
 nb.md(r"""
@@ -324,7 +324,7 @@ nb.md(r"""
 ## Good to know
 * **Booth renter or employee?** A tattoo artist who rents a booth, sets their own prices and hours, and brings their own clients is self-employed. If the shop sets your schedule and prices and takes a commission, you might legally be an **employee**, and the shop should be paying half your Social Security and Medicare. If you're not sure, the IRS can decide (Form SS-8).
 * **Licenses:** many trades need a state license (Maine licenses tattoo artists and body piercers), and some towns require a business license. Selling products like prints or merch may mean collecting **sales tax**. Check your state.
-* **You don't need an LLC to start.** By default, a one-person LLC is taxed exactly like you are without one. What an LLC adds is legal protection for your personal belongings.
+* **You don't need an LLC to start.** By default, a one-person LLC is taxed exactly like you are without one. An LLC can help protect your personal belongings from the **business's** debts. It generally **doesn't** protect you from harm **you** cause, like injuring a client ([explanation](https://www.boardmanclark.com/publications/business-minute/llcs-may-not-protect-members-for-personal-acts)). That's what liability insurance is for (Unit 8).
 """)
 
 nb.md(r"""

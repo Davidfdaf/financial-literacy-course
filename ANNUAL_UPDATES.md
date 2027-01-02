@@ -169,6 +169,12 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `social_media_scams` | 2025: \$2.1 billion; 40% of ages 18-29 | When the FTC publishes a newer Data Spotlight |
 | `card_protection` | \$50 credit; \$50 / \$500 debit; 2 and 60 days | Only if the law changes |
 | `scam_help` | Links and phone numbers | **Every year before teaching:** open every link in Unit 6 Part 5 and confirm the phone numbers, especially NCMEC and 988 |
+| `auto_minimums`, `auto_claims`, `teen_drivers` | Maine and New Hampshire insurance rules, average claims, teen costs | Check both state websites for new limits; update claims and teen costs when new reports come out |
+| `car_insurance_prices` | Car insurance prices vs. all prices | Each January. FRED doesn't carry this series: get CUUR0000SETE and CUUR0000SA0 from bls.gov and update the end month and both end values |
+| `health_spending`, `job_health_plan`, `marketplace` | Spending shares, average job plan costs, yearly out-of-pocket limit | AHRQ when a new brief comes out; KFF survey each fall; HealthCare.gov for the limit |
+| `life_insurance`, `renters_insurance`, `disability_chance` | Typical prices and SSA's disability estimate | Check each year; they change slowly |
+| `job_benefits`, `self_employed_cover` | BLS benefit access; Maine paid leave rate (0.5% through 2027); workers' comp, leave and disability policy links | BLS each September. **Before 2028:** get Maine's new rate. Open the maine.gov and nh.gov links before teaching |
+| `selective_service` | How registration works | **Before teaching:** check sss.gov, because automatic registration had just begun in December 2026 |
 | `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
@@ -227,7 +233,7 @@ These are written into law with an end date, or are known to change. When one ha
 | SALT deduction cap | $40,000 in 2025, rising 1%/yr, **back to $10,000 in 2030** | Not in the Unit 11 notebook (outline only) |
 | 1099-NEC threshold | Indexed for inflation from 2027 | Unit 1B (reads the tax file) |
 | Student loan rules (RAP, Parent PLUS caps) | Took effect for new loans July 1, 2026; rules may still be adjusted | Unit 7 Part 4, `edu_finance.rap_payment` |
-| ACA enhanced premium subsidies | Status for 2026 was unclear; check before teaching marketplace costs | Unit 8 (outline) |
+| ACA enhanced premium subsidies | Ended after 2025; check whether Congress has changed this before teaching | Unit 8 |
 | Social Security trust fund | Trustees Report (usually spring) updates the projected depletion year (now 2032 for the retirement fund, 2034 combined) | Unit 12 Part 2, `trust_fund` in `course_facts.json` |
 | New Hampshire | Would need a model change only if NH adds an income tax | Units 1A, 1B |
 
