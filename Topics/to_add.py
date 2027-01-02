@@ -537,7 +537,8 @@ to_add_original_backup.py.
 # MISCONCEPTION CHECK: "Only old people fall for scams." (Young adults report
 #   losing money to fraud at high rates.)
 #
-# DATA NOTEBOOK [TODO] (S): fraud reports and losses by age and payment
+# DATA NOTEBOOK *** [DONE] unit_06_scams_and_fraud.ipynb  (sliders)
+#   fraud reports and losses by age and payment
 #   method - FTC Consumer Sentinel Network data book
 #
 # CAPSTONE PIECE: persona's "protect yourself" checklist (freeze, 2FA, etc.)

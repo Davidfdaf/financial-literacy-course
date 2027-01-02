@@ -646,3 +646,24 @@ def ten_year_plan(pay: float, raise_rate: float, save_rate: float, match: float 
             balance = max(0.0, balance * (1 + debt_rate / 12) - debt_payment)
         pay *= 1 + raise_rate
     return pd.DataFrame(rows).set_index("year")
+
+
+def fake_check(balance: float, check: float, sent: float, bounce_day: int, days: int = 21) -> pd.Series:
+    """Bank balance by day in a fake-check scam. The check is deposited on day 1,
+    the money is sent to the scammer on day 3, and the bank takes the check back
+    on ``bounce_day`` (4 or later)."""
+    path = []
+    for day in range(days + 1):
+        path.append(balance + (check if 1 <= day < bounce_day else 0) - (sent if day >= 3 else 0))
+    return pd.Series(path)
+
+
+def recruiting_levels(recruits: int, population: float) -> list:
+    """Size of each level when everyone must recruit ``recruits`` new people,
+    until a level would need more people than ``population``."""
+    if recruits < 2:
+        raise ValueError("recruits must be at least 2")
+    levels = [1]
+    while levels[-1] <= population:
+        levels.append(levels[-1] * recruits)
+    return levels

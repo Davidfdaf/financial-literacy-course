@@ -165,6 +165,10 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `life_table` and `Datasets/us_life_table_2024.csv` | 2024 | When the CDC publishes a new table (usually summer). Update the file, `edu_data.life_table()` and its test |
 | `home_buying` | Closing costs 2-5%; property tax 0.91% ME, 1.35% NH | Check yearly. Property tax estimates differ by source |
 | `withdrawal_rate` | Morningstar 3.9% for 2026 | **Every December.** News reports say 4.1% for 2027; confirm on Morningstar's site first |
+| `fraud` | 2024 Data Book (pages 4, 8, 11, 12, 13) | **Every March,** when the FTC publishes a new Data Book. We couldn't find a 2025 edition as of January 2027. A test checks that the copied numbers add up to the printed totals (update those too) |
+| `social_media_scams` | 2025: \$2.1 billion; 40% of ages 18-29 | When the FTC publishes a newer Data Spotlight |
+| `card_protection` | \$50 credit; \$50 / \$500 debit; 2 and 60 days | Only if the law changes |
+| `scam_help` | Links and phone numbers | **Every year before teaching:** open every link in Unit 6 Part 5 and confirm the phone numbers, especially NCMEC and 988 |
 | `maine_sports_betting_age` | 21 (8 M.R.S. §1213) | Only if the law changes. Also confirm the helpline numbers in Unit 9 Part 5 |
 
 ---
@@ -183,7 +187,8 @@ for s in ["CPIAUCNS", "CUUR0000SEEB", "CPIMEDSL", "CPIUFDSL", "CUSR0000SETA01",
           "TERMCBAUTO48NS", "MORTGAGE30US",                         # Unit 4 (Units 4 and 5 also use TERMCBCCINTNS)
           "LEU0252916700Q", "LEU0252917300Q", "LEU0254929400Q", "LEU0252919100Q", "CUSR0000SETA02",   # Unit 7
           "CBBTCUSD",                                               # Unit 9 (also uses TB3MS, CPIAUCNS)
-          "CSUSHPINSA"]:                                            # Unit 12 (also uses MORTGAGE30US, CUSR0000SEHA)
+          "CSUSHPINSA",                                             # Unit 12 (also uses MORTGAGE30US, CUSR0000SEHA)
+          "POPTHM"]:                                                # Unit 6
     edu_data.fred(s, refresh=True)
 
 # Unit 2: household spending (all groups and categories) and Zillow rents

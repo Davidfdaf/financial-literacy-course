@@ -353,5 +353,193 @@
     "source": "Morningstar, safe withdrawal rate for 2026",
     "url": "https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026",
     "status": "verified by web search of the source, January 2027"
+  },
+  "fraud": {
+    "year": 2024,
+    "reports": 2600678,
+    "share_with_loss": 0.38,
+    "median_loss": 497,
+    "share_with_age": 0.45,
+    "ages": [
+      "19 and under",
+      "20-29",
+      "30-39",
+      "40-49",
+      "50-59",
+      "60-69",
+      "70-79",
+      "80 and over"
+    ],
+    "age_reports": [
+      30330,
+      155346,
+      203764,
+      191508,
+      175898,
+      208896,
+      159550,
+      51713
+    ],
+    "age_loss_share": [
+      0.51,
+      0.44,
+      0.4,
+      0.38,
+      0.35,
+      0.29,
+      0.24,
+      0.21
+    ],
+    "age_median_loss": [
+      189,
+      417,
+      450,
+      500,
+      520,
+      691,
+      1000,
+      1650
+    ],
+    "age_total_millions": [
+      55,
+      430,
+      810,
+      971,
+      1006,
+      1180,
+      887,
+      319
+    ],
+    "contact": {
+      "Social media": [
+        186826,
+        0.7,
+        1858,
+        409
+      ],
+      "Website or app": [
+        186663,
+        0.68,
+        976,
+        200
+      ],
+      "Online ad or pop-up": [
+        42023,
+        0.62,
+        246,
+        180
+      ],
+      "Phone call": [
+        284659,
+        0.19,
+        948,
+        1500
+      ],
+      "Mail": [
+        42108,
+        0.13,
+        90,
+        990
+      ],
+      "Email": [
+        371651,
+        0.11,
+        502,
+        600
+      ],
+      "Text": [
+        246784,
+        0.11,
+        470,
+        1000
+      ]
+    },
+    "payment": {
+      "Bank transfer": [
+        47336,
+        2089
+      ],
+      "Cryptocurrency": [
+        46899,
+        1417
+      ],
+      "Payment app": [
+        90571,
+        391
+      ],
+      "Cash": [
+        13609,
+        308
+      ],
+      "Wire transfer": [
+        40448,
+        287
+      ],
+      "Credit card": [
+        108881,
+        275
+      ],
+      "Check": [
+        8098,
+        225
+      ],
+      "Gift card": [
+        41120,
+        212
+      ],
+      "Debit card": [
+        76285,
+        180
+      ],
+      "Money order": [
+        2658,
+        51
+      ]
+    },
+    "job_scams": [
+      126217,
+      0.36,
+      751,
+      2250
+    ],
+    "investment_scams": [
+      118960,
+      0.79,
+      5697,
+      9196
+    ],
+    "source": "FTC, Consumer Sentinel Network Data Book 2024",
+    "url": "https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024",
+    "status": "verified: copied from pages 4, 8, 11, 12 and 13 of the report. contact = [reports, share with a loss, total $ millions, median $]; payment = [reports, total $ millions]"
+  },
+  "social_media_scams": {
+    "year": 2025,
+    "total_billions": 2.1,
+    "share_18_29": 0.4,
+    "source": "FTC, Data Spotlight, April 2026",
+    "url": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2026/04/reported-losses-scams-social-media-eight-times-higher-2020",
+    "status": "verified: read from the source, January 2027"
+  },
+  "card_protection": {
+    "credit_limit": 50,
+    "debit_fast": 50,
+    "debit_slow": 500,
+    "debit_fast_days": 2,
+    "debit_statement_days": 60,
+    "source": "CFPB, Regulation E",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/2016-11-14/6/",
+    "credit_source": "FTC, Using Credit Cards and Disputing Charges",
+    "credit_url": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges",
+    "status": "verified by web search of the source, January 2027"
+  },
+  "scam_help": {
+    "paid_url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+    "check_url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams",
+    "job_url": "https://consumer.ftc.gov/articles/job-scams",
+    "freeze_url": "https://consumer.ftc.gov/articles/how-protect-your-child-identity-theft",
+    "ncmec_url": "https://www.ncmec.org/theissues/sextortion",
+    "takedown_url": "https://takeitdown.ncmec.org",
+    "ncmec_phone": "1-800-843-5678",
+    "status": "verified by web search of the source, January 2027"
   }
 }

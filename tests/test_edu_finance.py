@@ -378,6 +378,23 @@ def test_life_table():
     assert t.loc[90, "male"] == 20_201 and t.loc[90, "female"] == 31_379
 
 
+def test_fake_check():
+    b = f.fake_check(300, 2_000, 1_500, 10)
+    assert b[0] == 300 and b[2] == 2_300 and b[9] == 800 and b[10] == b[21] == -1_200
+
+
+def test_recruiting_levels():
+    assert f.recruiting_levels(10, 1_000) == [1, 10, 100, 1_000, 10_000]
+
+
+def test_fraud_figures_add_up():
+    import edu_data
+    d = edu_data.course_facts()["fraud"]
+    assert sum(d["age_reports"]) == 1_177_005       # the total printed in the FTC report
+    assert sum(v[0] for v in d["payment"].values()) == 475_905
+    assert sum(v[0] for v in d["contact"].values()) + 148_288 == 1_509_002    # 148,288 = "other"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:
