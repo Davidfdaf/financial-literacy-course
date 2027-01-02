@@ -722,8 +722,8 @@ to_add_original_backup.py.
 #       - Fees over 5-50 years across every start month since 1871, in real
 #         dollars; picking stocks in a made-up market; longest recovery by
 #         country (OECD); missing the best AND worst months; choosing a fund
-#       - Country data is OECD, not msci_world_*.xls: MSCI's files say they
-#         can't be used without written permission
+#       - Country data is OECD. Don't add MSCI index files: they say they can't
+#         be used without written permission (removed from the repo Jan 2027)
 #   [DONE/REPLACED by unit 10] (S) Impact of expense ratios.ipynb
 #       - Convert to real terms; show the result as a function of years and
 #         across many start dates (currently one 1990-2022 window, which
@@ -742,8 +742,7 @@ to_add_original_backup.py.
 #       correlations and a simple frontier using JST and Damodaran
 #   [TODO - move into repo] (M) international.ipynb ("stock data too hard"):
 #       real cumulative equity return by country from JST eq_tr (Japan after
-#       1990, Italy, US as an outlier); Ken French country portfolios; local
-#       msci_world_*.xls
+#       1990, Italy, US as an outlier); Ken French country portfolios
 #   [TODO] (S) Share of active funds underperforming at 1/5/10/15/20 years +
 #       persistence scorecard - S&P SPIVA US Scorecard, entered by hand
 #   [TODO] (S) Asset-weighted expense ratio trend - ICI Fact Book
@@ -945,7 +944,7 @@ to_add_original_backup.py.
 #      shiller(), jst(), damodaran()
 #    Replace the cwd-string path hack (cut_off_after_phrase) with
 #    pathlib.Path(__file__).parent; remove hard-coded slices (BTOP50
-#    iloc[:38], MSCI iloc[4:-19]) and chained assignment in the JST loader
+#    iloc[:38]) and chained assignment in the JST loader
 # 2. DATA_SOURCES.csv manifest - source, URL, series ID, retrieval date,
 #    real/nominal flag for each dataset
 # 3. edu_finance.py - amortize, fv, bracket-driven tax_owed, fica, lot-level
