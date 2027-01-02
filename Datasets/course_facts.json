@@ -676,5 +676,21 @@
     "disability_cost_url": "https://www.policygenius.com/disability-insurance/how-much-does-long-term-disability-insurance-cost/",
     "llc_url": "https://www.boardmanclark.com/publications/business-minute/llcs-may-not-protect-members-for-personal-acts",
     "status": "Maine statutes read; maine.gov and nh.gov pages seen only in search results because they block automated tools. Open them before teaching"
+  },
+  "net_worth_by_age": {
+    "year": 2025,
+    "median": {
+      "Under 35": 33000,
+      "35-44": 155600,
+      "45-54": 253700,
+      "55-64": 411900,
+      "65-74": 431300,
+      "75 or older": 504900
+    },
+    "bottom_quarter_median": 1700,
+    "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Table 2)",
+    "url": "https://www.federalreserve.gov/publications/files/scf26.pdf",
+    "note": "Families, by age of the reference person, in 2025 dollars",
+    "status": "verified: read in the report, January 2027"
   }
 }

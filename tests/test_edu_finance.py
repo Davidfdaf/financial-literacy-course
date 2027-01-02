@@ -430,6 +430,31 @@ def test_time_off_work():
     assert edu_finance.time_off_work(3, 1_000, 500, 900, 3) == edu_finance.time_off_work(3, 1_000, 500)
 
 
+def test_life_plan():
+    f = edu_finance
+    # with no interest or inflation, every dollar has to end up somewhere
+    income, costs = [3_000, 1_000, 2_500] * 40, [2_000] * 120
+    borrow = [300] * 24 + [0] * 96
+    free = dict(card_rate=0, loan_rate=1e-9, inflation=0)
+    t = f.life_plan(income, costs, borrow=borrow, repay_from=24, cash=500, card=900, **free)
+    last = t.iloc[-1]
+    worth = last.cash + t.invested.sum() - last.card - last.loan
+    assert abs(worth - (500 - 900 + sum(income) - sum(costs) )+ sum(borrow)) < 0.01
+    assert (t[["cash", "card", "loan", "invested"]] >= -1e-9).all().all()
+    # steps happen in order: starter fund, then card, then full fund, then investing
+    t = f.life_plan([2_500] * 24, [2_000] * 24, card=1_000, **free)
+    assert t.cash[2] == 950 and t.card[2] == 950      # two $25 minimum payments, the rest to savings
+    assert t[t.invested > 0].cash.min() == 6_000 and t[t.invested > 0].card.max() == 0
+    # sticking to half the plan saves half as much
+    assert f.life_plan([2_500] * 2, [2_000] * 2, stick=0.5, **free).cash[2] == 500
+    # a shortfall uses savings first, then the card
+    t = f.life_plan([0] * 2, [1_000] * 2, cash=1_500, **free)
+    assert t.cash[2] == 0 and t.card[2] == 500
+    # a 10-year loan is gone after 120 payments, with inflation or without
+    t = f.life_plan([3_000] * 132, [1_000] * 132, borrow=[500] * 12 + [0] * 120, repay_from=12)
+    assert t.loan[131] > 1 and abs(t.loan[132]) < 0.01
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

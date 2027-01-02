@@ -164,6 +164,7 @@ Nothing in the notebooks or code needs the year changed by hand.
 | `trust_fund` | 2032 and 78% (retirement fund); 2034 and 83% (combined) | **Every year,** when the Trustees Report comes out (June in 2026). Reread Unit 12 Part 2 afterward |
 | `life_table` and `Datasets/us_life_table_2024.csv` | 2024 | When the CDC publishes a new table (usually summer). Update the file, `edu_data.life_table()` and its test |
 | `home_buying` | Closing costs 2-5%; property tax 0.91% ME, 1.35% NH | Check yearly. Property tax estimates differ by source |
+| `net_worth_by_age` | 2025 survey: \$33,000 under 35 | **Every three years.** The next Survey of Consumer Finances should come out in late 2029 |
 | `withdrawal_rate` | Morningstar 3.9% for 2026 | **Every December.** News reports say 4.1% for 2027; confirm on Morningstar's site first |
 | `fraud` | 2024 Data Book (pages 4, 8, 11, 12, 13) | **Every March,** when the FTC publishes a new Data Book. We couldn't find a 2025 edition as of January 2027. A test checks that the copied numbers add up to the printed totals (update those too) |
 | `social_media_scams` | 2025: \$2.1 billion; 40% of ages 18-29 | When the FTC publishes a newer Data Spotlight |
@@ -190,7 +191,7 @@ for s in ["CPIAUCNS", "CUUR0000SEEB", "CPIMEDSL", "CPIUFDSL", "CUSR0000SETA01",
           "CE16OV", "LNS12027714", "LNU02048984",                   # Unit 1B
           "TERMCBCCINTNS",                                          # Unit 2
           "SAVNRNJ", "SNDR", "NDR12MCD", "TB3MS",                   # Unit 3
-          "TERMCBAUTO48NS", "MORTGAGE30US",                         # Unit 4 (Units 4 and 5 also use TERMCBCCINTNS)
+          "TERMCBAUTO48NS", "MORTGAGE30US",                         # Unit 4 (Units 4, 5 and 13 also use TERMCBCCINTNS)
           "LEU0252916700Q", "LEU0252917300Q", "LEU0254929400Q", "LEU0252919100Q", "CUSR0000SETA02",   # Unit 7
           "CBBTCUSD",                                               # Unit 9 (also uses TB3MS, CPIAUCNS)
           "CSUSHPINSA",                                             # Unit 12 (also uses MORTGAGE30US, CUSR0000SEHA)

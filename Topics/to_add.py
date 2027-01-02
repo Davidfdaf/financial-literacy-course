@@ -921,11 +921,13 @@ to_add_original_backup.py.
 # OPTIONAL REAL-WORLD ACTIONS (never graded on real money): file a return for
 #   a refund, set a savings goal, run a FAFSA estimate, freeze your credit
 #
-# DATA NOTEBOOKS
-#   [TODO] (L) One widget dashboard that chains course modules: salary ->
+# DATA NOTEBOOKS (built: Topics/unit_13_your_financial_plan.ipynb)
+#   [DONE] (L) One widget dashboard that chains course modules: salary ->
 #       take-home -> budget -> emergency fund -> 401k with match -> 10-year
-#       bootstrap fan chart
-#   [TODO] (S) Context charts: median net worth by age (Fed SCF 2022);
+#       fan chart (replays every 10-year stretch of history instead of a
+#       bootstrap, to match Unit 9)
+#   [PARTLY DONE] (S) Context charts: median net worth by age (DONE, Fed SCF
+#       2025). Not built:
 #       bankruptcy filings per year (US Courts Table F-2); tuition vs CPI
 #       (CUSR0000SEEB01) for 529 planning
 

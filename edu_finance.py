@@ -723,3 +723,61 @@ def time_off_work(months: int, monthly_costs: float, savings: float,
     for month in range(1, months + 1):
         left.append(left[-1] - monthly_costs + (monthly_benefit if month > waiting_months else 0))
     return left
+
+
+# ---------------------------------------------------------------------------
+# Capstone (Unit 13)
+# ---------------------------------------------------------------------------
+def life_plan(income, costs, retire=None, cash: float = 0.0, card: float = 0.0, card_rate: float = 0.22,
+              borrow=None, loan_rate: float = 0.065, repay_from: int = 0, loan_tiers=((None, 10),),
+              starter: float = 1000.0, fund_months: float = 3, stick: float = 1.0,
+              inflation: float = 0.025) -> pd.DataFrame:
+    """Follow the Money Steps month by month, in today's dollars.
+
+    ``income`` (take-home pay), ``costs``, ``retire`` (money going into a
+    workplace plan, match included) and ``borrow`` (new student loans) are
+    monthly lists. Each month pays living costs and minimum payments first. What's
+    left goes to the starter fund, then card debt, then the full emergency fund,
+    then investing. A month that falls short uses savings, then a credit card.
+    ``stick`` is the share of what's left that really goes to the plan; the rest
+    gets spent.
+
+    Student loans grow until month ``repay_from``, then follow the standard
+    plan. Savings are assumed to just keep up with inflation. ``invested`` is the
+    money added that month, before any growth.
+    """
+    months = len(income)
+    retire = [0.0] * months if retire is None else retire
+    borrow = [0.0] * months if borrow is None else borrow
+    price = (1 + inflation) ** (1 / 12)
+    loan = payment = 0.0
+    rows = [{"cash": cash, "card": card, "loan": 0.0, "invested": 0.0, "fund_goal": fund_months * costs[0]}]
+    for m in range(months):
+        loan += borrow[m]
+        if m == repay_from and loan > 0:
+            payment = loan_payment(loan, loan_rate, 12 * standard_plan_years(loan, loan_tiers))
+        loan *= (1 + loan_rate / 12) / price
+        due = min(card + card * card_rate / 12, max(25.0, card * (0.01 + card_rate / 12)))
+        card *= (1 + card_rate / 12) / price
+        due = min(due, card)
+        loan_due = min(loan, payment / price ** (m - repay_from + 1)) if m >= repay_from else 0.0
+        loan -= loan_due
+        card -= due
+        left = income[m] - costs[m] - loan_due - due
+        invest = 0.0
+        goal = fund_months * costs[m]
+        if left < 0:
+            used = min(cash, -left)
+            cash -= used
+            card += -left - used
+        else:
+            left *= stick
+            step = min(left, max(0.0, starter - cash))      # step 2
+            cash, left = cash + step, left - step
+            step = min(left, card)                          # step 4
+            card, left = card - step, left - step
+            step = min(left, max(0.0, goal - cash))         # step 5
+            cash, left = cash + step, left - step
+            invest = left                                   # step 6
+        rows.append({"cash": cash, "card": card, "loan": loan, "invested": invest + retire[m], "fund_goal": goal})
+    return pd.DataFrame(rows).rename_axis("month")
